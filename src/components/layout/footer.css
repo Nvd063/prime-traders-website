@@ -1,0 +1,359 @@
+/* ========================================
+   PRIME TRADERS — LUXURY GLOBAL FOOTER
+======================================== */
+
+.pt-footer {
+  position: relative;
+  overflow: hidden;
+  background: #06291f;
+  color: #f8f5ee;
+  border-top: 3px solid #b99a59;
+}
+
+.pt-footer-container {
+  width: min(100% - 100px, 1450px);
+  margin-inline: auto;
+}
+
+/* Quotation CTA */
+
+.pt-footer-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding-block: 42px;
+  border-bottom: 1px solid rgba(229, 201, 140, 0.2);
+}
+
+.pt-footer-eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: #d8c397;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.pt-footer-cta h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(36px, 4vw, 58px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.pt-footer-cta h2 em {
+  color: #d8c397;
+  font-weight: 500;
+}
+
+.pt-footer-cta p {
+  margin-top: 10px;
+  color: rgba(248, 245, 238, 0.65);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.pt-footer-quote {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  gap: 25px;
+  min-height: 52px;
+  padding: 15px 24px;
+  background: #d8c397;
+  color: #06291f;
+  border: 1px solid #d8c397;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 750;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pt-footer-quote:hover {
+  background: #f0dfba;
+  transform: translateY(-3px);
+}
+
+/* Main Footer Grid */
+
+.pt-footer-main {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 1fr 1fr;
+  gap: clamp(25px, 4vw, 65px);
+  padding-block: 38px;
+}
+
+/* Brand */
+
+.pt-footer-logo {
+  display: block;
+  width: 155px;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+
+.pt-footer-brand p {
+  max-width: 290px;
+  margin-top: 18px;
+  color: rgba(248, 245, 238, 0.65);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.pt-footer-tagline {
+  display: block;
+  margin-top: 14px;
+  color: #d8c397;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
+}
+
+/* Footer Columns */
+
+.pt-footer-column h3 {
+  position: relative;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  color: #f8f5ee;
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pt-footer-column h3::after {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 24px;
+  height: 1px;
+  background: #b99a59;
+  content: "";
+}
+
+.pt-footer-column ul {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.pt-footer-column li a {
+  display: inline-block;
+  color: rgba(248, 245, 238, 0.65);
+  font-size: 12px;
+  transition:
+    color 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pt-footer-column li a:hover {
+  color: #d8c397;
+  transform: translateX(4px);
+}
+
+/* Contact */
+
+.pt-footer-contact p {
+  color: rgba(248, 245, 238, 0.65);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.pt-footer-contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 15px;
+  color: #d8c397;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pt-footer-contact-link svg {
+  transition: transform 0.25s ease;
+}
+
+.pt-footer-contact-link:hover svg {
+  transform: translateX(4px);
+}
+
+.pt-footer-location {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 20px;
+  color: rgba(248, 245, 238, 0.65);
+  font-size: 12px;
+}
+
+.pt-footer-location svg {
+  color: #d8c397;
+}
+
+/* Bottom Bar */
+
+.pt-footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding-block: 19px;
+  border-top: 1px solid rgba(229, 201, 140, 0.18);
+  color: rgba(248, 245, 238, 0.5);
+  font-size: 10px;
+}
+
+.pt-footer-bottom > span {
+  color: #d8c397;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 16px;
+  font-style: italic;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .pt-footer-container {
+    width: calc(100% - 60px);
+  }
+
+  .pt-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  .pt-footer-cta {
+    padding-block: 32px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 640px) {
+  .pt-footer-container {
+    width: calc(100% - 36px);
+  }
+
+  .pt-footer-cta {
+    flex-direction: column;
+    text-align: center;
+    gap: 17px;
+    padding-block: 26px;
+  }
+
+  .pt-footer-eyebrow {
+    font-size: 8px;
+    margin-bottom: 9px;
+  }
+
+  .pt-footer-cta h2 {
+    font-size: 34px;
+  }
+
+  .pt-footer-cta p {
+    font-size: 11px;
+    line-height: 1.6;
+    margin-top: 8px;
+  }
+
+  .pt-footer-quote {
+    min-height: 42px;
+    padding: 10px 17px;
+    font-size: 11px;
+    gap: 15px;
+  }
+
+  .pt-footer-quote svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .pt-footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 18px;
+    padding-block: 25px;
+  }
+
+  .pt-footer-brand {
+    grid-column: 1 / -1;
+    text-align: center;
+  }
+
+  .pt-footer-logo {
+    width: 125px;
+    margin-inline: auto;
+  }
+
+  .pt-footer-brand p {
+    max-width: 310px;
+    margin: 12px auto 0;
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .pt-footer-tagline {
+    margin-top: 8px;
+    font-size: 17px;
+  }
+
+  .pt-footer-column h3 {
+    font-size: 12px;
+    margin-bottom: 12px;
+    padding-bottom: 9px;
+  }
+
+  .pt-footer-column ul {
+    gap: 9px;
+  }
+
+  .pt-footer-column li a {
+    font-size: 11px;
+  }
+
+  .pt-footer-contact {
+    grid-column: 1 / -1;
+    padding-top: 16px;
+    border-top: 1px solid rgba(229, 201, 140, 0.15);
+  }
+
+  .pt-footer-contact p {
+    font-size: 11px;
+  }
+
+  .pt-footer-location {
+    margin-top: 12px;
+    font-size: 11px;
+  }
+
+  .pt-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+    padding-block: 14px;
+    font-size: 9px;
+  }
+
+  .pt-footer-bottom > span {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-footer *,
+  .pt-footer *::before,
+  .pt-footer *::after {
+    transition: none;
+  }
+}

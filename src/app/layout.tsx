@@ -4,7 +4,7 @@ import { Manrope, Cormorant_Garamond } from "next/font/google";
 import { Toaster } from "sonner";
 import Header from "@/components/layout/Header";
 import "@/components/layout/header.css";
-
+import Footer from "@/components/layout/Footer";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -78,6 +78,8 @@ export default function RootLayout({
         <Header />
 
         {children}
+
+        <Footer />
 
         <Toaster
           position="bottom-right"
