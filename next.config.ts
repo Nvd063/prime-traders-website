@@ -1,16 +1,20 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  reactCompiler: true,
+
   cacheComponents: true,
   partialPrefetching: true,
+
+  outputFileTracingRoot: process.cwd(),
+
   turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
+    root: process.cwd(),
+  },
+
+  images: {
+    qualities: [75, 90],
+    formats: ["image/webp"],
   },
 };
 
