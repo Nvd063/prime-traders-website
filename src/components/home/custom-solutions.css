@@ -373,3 +373,102 @@
     transform: none;
   }
 }
+
+/* Minimalist Refinement */
+
+.pt-custom-description {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 480px;
+}
+
+.pt-custom-features {
+  gap: 20px;
+  margin-top: 24px;
+  padding-block: 22px;
+}
+
+.pt-custom-feature {
+  align-items: center;
+}
+
+.pt-custom-feature h3 {
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pt-custom-primary,
+.pt-custom-secondary {
+  font-size: 13px;
+}
+
+/* Mobile Minimalist Layout */
+
+@media (max-width: 767px) {
+  .pt-custom {
+    padding-block: 24px;
+  }
+
+  .pt-custom-container {
+    gap: 20px;
+  }
+
+  .pt-custom-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .pt-custom-content h2 {
+    font-size: clamp(32px, 9vw, 38px);
+    line-height: 1.08;
+  }
+
+  .pt-custom-description {
+    max-width: 320px;
+    margin: 12px auto 0;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .pt-custom-features {
+    gap: 20px 12px;
+    margin-top: 20px;
+    padding-block: 20px;
+  }
+
+  .pt-custom-feature {
+    gap: 9px;
+  }
+
+  .pt-custom-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pt-custom-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .pt-custom-feature h3 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pt-custom-actions {
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .pt-custom-primary {
+    width: 100%;
+    min-height: 46px;
+    font-size: 13px;
+  }
+
+  .pt-custom-secondary {
+    font-size: 13px;
+  }
+}

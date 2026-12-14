@@ -14,34 +14,26 @@ import "./custom-solutions.css";
 const solutions = [
   {
     icon: Fingerprint,
-    title: "Your Brand Identity",
-    description: "Customized packaging featuring your brand.",
+    title: "Custom Branding",
   },
   {
     icon: PackageCheck,
     title: "Tailored Packaging",
-    description: "Tissue boxes and packaging tailored to your needs.",
   },
   {
     icon: Layers3,
     title: "Bulk Supply",
-    description: "Tissue products for commercial requirements.",
   },
   {
     icon: Building2,
-    title: "Business Solutions",
-    description: "Serving restaurants, hotels and corporate businesses.",
+    title: "Corporate Solutions",
   },
 ];
 
 export default function CustomSolutions() {
   return (
-    <section
-      className="pt-custom"
-      aria-labelledby="custom-heading"
-    >
+    <section className="pt-custom" aria-labelledby="custom-heading">
       <div className="pt-custom-container">
-
         {/* Visual Side */}
         <div className="pt-custom-visual">
           <div className="pt-custom-image-wrap">
@@ -77,10 +69,8 @@ export default function CustomSolutions() {
           </h2>
 
           <p className="pt-custom-description">
-            Turn everyday essentials into a memorable brand
-            experience. Prime Traders provides customized
-            tissue products and packaging solutions tailored
-            to your business identity and requirements.
+            Premium tissue products and customized packaging, tailored to your
+            brand.
           </p>
 
           <div className="pt-custom-features">
@@ -88,17 +78,14 @@ export default function CustomSolutions() {
               const Icon = solution.icon;
 
               return (
-                <div
-                  key={solution.title}
-                  className="pt-custom-feature"
-                >
+                <div key={solution.title} className="pt-custom-feature">
                   <div className="pt-custom-icon">
                     <Icon size={22} strokeWidth={1.5} />
                   </div>
 
                   <div>
                     <h3>{solution.title}</h3>
-                    <p>{solution.description}</p>
+                    
                   </div>
                 </div>
               );
@@ -106,10 +93,7 @@ export default function CustomSolutions() {
           </div>
 
           <div className="pt-custom-actions">
-            <Link
-              href="/custom-solutions"
-              className="pt-custom-primary"
-            >
+            <Link href="/custom-solutions" className="pt-custom-primary">
               Explore Custom Solutions
               <ArrowUpRight size={17} />
             </Link>
@@ -123,7 +107,6 @@ export default function CustomSolutions() {
             </Link>
           </div>
         </div>
-
       </div>
     </section>
   );
