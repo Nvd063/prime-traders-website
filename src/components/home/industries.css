@@ -1,0 +1,245 @@
+/* ========================================
+   PRIME TRADERS — INDUSTRIES
+======================================== */
+
+.pt-industries {
+  padding-block: 55px;
+  background: #f8f5ee;
+}
+
+.pt-industries-container {
+  width: min(calc(100% - 100px), 1450px);
+  margin-inline: auto;
+}
+
+/* Heading */
+
+.pt-industries-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pt-industries-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #85662f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.pt-industries-eyebrow i {
+  width: 24px;
+  height: 1px;
+  background: #b99a59;
+}
+
+.pt-industries-heading h2 {
+  margin-top: 12px;
+  color: #093b2d;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(38px, 4vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.pt-industries-heading h2 em {
+  color: #85662f;
+  font-weight: 500;
+}
+
+.pt-industries-heading p {
+  margin-top: 12px;
+  color: #66736b;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Industries Grid */
+
+.pt-industries-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  border-top: 1px solid #ded5c4;
+  border-bottom: 1px solid #ded5c4;
+}
+
+.pt-industry-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-width: 0;
+  padding: 30px 12px;
+  text-align: center;
+  border-right: 1px solid #ded5c4;
+  transition: background 0.25s ease;
+}
+
+.pt-industry-card:last-child {
+  border-right: none;
+}
+
+/* Icons */
+
+.pt-industry-icon {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid #d5c6a6;
+  border-radius: 50%;
+  background: #f0ebdf;
+  color: #093b2d;
+  transition:
+    background 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.pt-industry-card h3 {
+  color: #093b2d;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+@media (hover: hover) {
+  .pt-industry-card:hover {
+    background: #f0ebdf;
+  }
+
+  .pt-industry-card:hover .pt-industry-icon {
+    background: #093b2d;
+    color: #e5c98c;
+    border-color: #093b2d;
+  }
+}
+
+/* Bottom Link */
+
+.pt-industries-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.pt-industries-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #093b2d;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #b99a59;
+}
+
+.pt-industries-bottom a:focus-visible {
+  outline: 2px solid #85662f;
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .pt-industries {
+    padding-block: 40px;
+  }
+
+  .pt-industries-container {
+    width: calc(100% - 40px);
+  }
+
+  .pt-industries-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pt-industry-card:nth-child(3n) {
+    border-right: none;
+  }
+
+  .pt-industry-card:nth-child(-n + 3) {
+    border-bottom: 1px solid #ded5c4;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .pt-industries {
+    padding-block: 28px;
+  }
+
+  .pt-industries-container {
+    width: calc(100% - 24px);
+  }
+
+  .pt-industries-heading {
+    margin-bottom: 22px;
+  }
+
+  .pt-industries-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    gap: 8px;
+  }
+
+  .pt-industries-eyebrow i {
+    width: 16px;
+  }
+
+  .pt-industries-heading h2 {
+    margin-top: 10px;
+    font-size: clamp(30px, 8.5vw, 38px);
+  }
+
+  .pt-industries-heading h2 em {
+    display: block;
+  }
+
+  .pt-industries-heading p {
+    font-size: 14px;
+    margin-top: 10px;
+  }
+
+  .pt-industry-card {
+    padding: 20px 6px;
+    gap: 10px;
+  }
+
+  .pt-industry-icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .pt-industry-icon svg {
+    width: 25px;
+    height: 25px;
+  }
+
+  .pt-industry-card h3 {
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .pt-industries-bottom {
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-industry-card,
+  .pt-industry-icon {
+    transition: none;
+  }
+}
