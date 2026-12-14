@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -131,11 +130,9 @@ export default function Header() {
   };
 
   return (
-    <header
-      className={`prime-header ${scrolled ? "is-scrolled" : ""}`}
-    >
+    <header className={`prime-header ${scrolled ? "is-scrolled" : ""}`}>
       <div className="prime-nav-shell">
-
+        {/* Brand Logo */}
         {/* Brand Logo */}
         <Link
           href="/"
@@ -143,21 +140,29 @@ export default function Header() {
           aria-label="Prime Traders Home"
           onClick={closeMenus}
         >
+          {/* Desktop Logo */}
           <Image
             src={siteConfig.logo}
             alt="Prime Traders"
             width={190}
             height={85}
             priority
-            className="prime-logo"
+            className="prime-logo prime-logo-desktop"
+          />
+
+          {/* Tablet & Mobile Logo */}
+          <Image
+            src="/images/logo/prime-traders-mobile-logo.webp"
+            alt="Prime Traders"
+            width={900}
+            height={274}
+            priority
+            className="prime-logo-mobile"
           />
         </Link>
 
         {/* Desktop Navigation */}
-        <nav
-          className="prime-desktop-nav"
-          aria-label="Main navigation"
-        >
+        <nav className="prime-desktop-nav" aria-label="Main navigation">
           {siteConfig.navigation.map((item) => {
             if (item.href === "/products") {
               return (
@@ -167,11 +172,7 @@ export default function Header() {
                   onMouseEnter={() => setProductsOpen(true)}
                   onMouseLeave={() => setProductsOpen(false)}
                   onBlur={(event) => {
-                    if (
-                      !event.currentTarget.contains(
-                        event.relatedTarget
-                      )
-                    ) {
+                    if (!event.currentTarget.contains(event.relatedTarget)) {
                       setProductsOpen(false);
                     }
                   }}
@@ -181,14 +182,11 @@ export default function Header() {
                     className={`prime-nav-link ${
                       isActive(item.href) ? "active" : ""
                     }`}
-                    onClick={() =>
-                      setProductsOpen(!productsOpen)
-                    }
+                    onClick={() => setProductsOpen(!productsOpen)}
                     aria-expanded={productsOpen}
                     aria-controls="products-mega-menu"
                   >
                     Products
-
                     <ChevronDown
                       size={13}
                       className={`prime-chevron ${
@@ -208,7 +206,6 @@ export default function Header() {
                         transition={{ duration: 0.18 }}
                       >
                         <div className="prime-mega-menu">
-
                           <div className="prime-mega-intro">
                             <span>THE COLLECTION</span>
 
@@ -219,15 +216,11 @@ export default function Header() {
                             </h3>
 
                             <p>
-                              Discover premium tissue and
-                              packaging solutions for your
-                              business.
+                              Discover premium tissue and packaging solutions
+                              for your business.
                             </p>
 
-                            <Link
-                              href="/products"
-                              onClick={closeMenus}
-                            >
+                            <Link href="/products" onClick={closeMenus}>
                               Explore all products
                               <ArrowUpRight size={16} />
                             </Link>
@@ -261,7 +254,6 @@ export default function Header() {
                               );
                             })}
                           </div>
-
                         </div>
                       </motion.div>
                     )}
@@ -277,9 +269,7 @@ export default function Header() {
                 className={`prime-nav-link ${
                   isActive(item.href) ? "active" : ""
                 }`}
-                aria-current={
-                  isActive(item.href) ? "page" : undefined
-                }
+                aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={closeMenus}
               >
                 {item.label}
@@ -336,9 +326,7 @@ export default function Header() {
               exit={{ opacity: 0, y: -12, scale: 0.98 }}
               transition={{ duration: 0.22 }}
             >
-              <div className="prime-mobile-label">
-                EXPLORE PRIME TRADERS
-              </div>
+              <div className="prime-mobile-label">EXPLORE PRIME TRADERS</div>
 
               {siteConfig.navigation.map((item, index) => (
                 <div key={item.href}>
@@ -351,17 +339,13 @@ export default function Header() {
                         }`}
                         aria-expanded={mobileProducts}
                         aria-controls="mobile-product-categories"
-                        onClick={() =>
-                          setMobileProducts(!mobileProducts)
-                        }
+                        onClick={() => setMobileProducts(!mobileProducts)}
                       >
                         <span className="prime-mobile-number">
                           {String(index + 1).padStart(2, "0")}
                         </span>
 
-                        <span className="prime-mobile-text">
-                          Products
-                        </span>
+                        <span className="prime-mobile-text">Products</span>
 
                         <ChevronDown
                           size={19}
@@ -380,10 +364,7 @@ export default function Header() {
                             animate={{ height: "auto", opacity: 1 }}
                             exit={{ height: 0, opacity: 0 }}
                           >
-                            <Link
-                              href="/products"
-                              onClick={closeMenus}
-                            >
+                            <Link href="/products" onClick={closeMenus}>
                               All Products
                               <ArrowUpRight size={14} />
                             </Link>
@@ -414,9 +395,7 @@ export default function Header() {
                         {String(index + 1).padStart(2, "0")}
                       </span>
 
-                      <span className="prime-mobile-text">
-                        {item.label}
-                      </span>
+                      <span className="prime-mobile-text">{item.label}</span>
 
                       <ArrowUpRight size={17} />
                     </Link>

@@ -457,3 +457,62 @@
     padding-block: 13px;
   }
 }
+/* ========================================
+   RESPONSIVE BRAND LOGO
+======================================== */
+
+.prime-logo-desktop {
+  display: block;
+}
+
+.prime-logo-mobile {
+  display: none;
+  width: 230px;
+  height: auto;
+  object-fit: contain;
+  transition: width 0.3s ease;
+}
+
+/* Tablet & Smaller Screens */
+
+@media (max-width: 1199px) {
+  .prime-logo-desktop {
+    display: none;
+  }
+
+  .prime-logo-mobile {
+    display: block;
+  }
+
+  .is-scrolled .prime-logo-mobile {
+    width: 210px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 640px) {
+  .prime-logo-mobile {
+    width: 205px;
+  }
+
+  .is-scrolled .prime-logo-mobile {
+    width: 190px;
+  }
+
+  .prime-nav-shell {
+    gap: 12px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 380px) {
+  .prime-logo-mobile {
+    width: 180px;
+  }
+
+  .is-scrolled .prime-logo-mobile {
+    width: 170px;
+  }
+}
