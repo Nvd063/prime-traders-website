@@ -2,6 +2,8 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import { Toaster } from "sonner";
+import Header from "@/components/layout/Header";
+import "@/components/layout/header.css";
 
 import "./globals.css";
 
@@ -73,6 +75,8 @@ export default function RootLayout({
       <body
         className={`${manrope.variable} ${cormorant.variable} antialiased`}
       >
+        <Header />
+
         {children}
 
         <Toaster

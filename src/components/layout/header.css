@@ -1,0 +1,459 @@
+
+/* ========================================
+   PRIME TRADERS — GLOBAL NAVIGATION
+======================================== */
+
+.prime-header {
+  position: fixed;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding-inline: 28px;
+  transition: top 0.35s ease;
+}
+
+.prime-nav-shell {
+  position: relative;
+  z-index: 102;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  max-width: 1500px;
+  min-height: 88px;
+  margin-inline: auto;
+  padding: 12px 24px;
+  background: rgba(248, 245, 238, 0.94);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(185, 154, 89, 0.3);
+  border-radius: 18px;
+  box-shadow: 0 12px 40px rgba(6, 41, 31, 0.08);
+  transition:
+    min-height 0.35s ease,
+    background 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.prime-header.is-scrolled {
+  top: 10px;
+}
+
+.is-scrolled .prime-nav-shell {
+  min-height: 72px;
+  background: rgba(248, 245, 238, 0.98);
+  box-shadow: 0 8px 35px rgba(6, 41, 31, 0.12);
+}
+
+/* Logo */
+
+.prime-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.prime-logo {
+  width: 156px;
+  height: auto;
+  object-fit: contain;
+  transition: width 0.3s ease;
+}
+
+.is-scrolled .prime-logo {
+  width: 140px;
+}
+
+/* Desktop Navigation */
+
+.prime-desktop-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 1.65vw, 30px);
+}
+
+.prime-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding-block: 20px;
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  background: transparent;
+  border: 0;
+  transition: color 0.25s ease;
+}
+
+.prime-nav-link::after {
+  position: absolute;
+  content: "";
+  left: 0;
+  bottom: 10px;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 0.25s ease;
+}
+
+.prime-nav-link:hover,
+.prime-nav-link.active {
+  color: var(--primary);
+}
+
+.prime-nav-link:hover::after,
+.prime-nav-link.active::after {
+  width: 100%;
+}
+
+.prime-chevron {
+  transition: transform 0.25s ease;
+}
+
+.prime-chevron.rotated {
+  transform: rotate(180deg);
+}
+
+/* Quote Button */
+
+.prime-quote-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 15px 19px;
+  color: white;
+  background: var(--primary);
+  border: 1px solid var(--primary);
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 650;
+  white-space: nowrap;
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.prime-quote-button:hover {
+  background: var(--primary-dark);
+  box-shadow: 0 5px 18px rgba(9, 59, 45, 0.2);
+}
+
+.prime-quote-button svg {
+  color: var(--gold-light);
+  transition: transform 0.25s ease;
+}
+
+.prime-quote-button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* Mega Menu */
+
+.prime-dropdown {
+  position: relative;
+}
+
+.prime-mega-wrapper {
+  position: absolute;
+  top: 100%;
+  left: -210px;
+  width: 680px;
+  padding-top: 15px;
+}
+
+.prime-mega-menu {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  overflow: hidden;
+  padding: 8px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 25px 70px rgba(6, 41, 31, 0.18);
+}
+
+.prime-mega-intro {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px;
+  background: var(--primary);
+  border-radius: 12px;
+  color: white;
+}
+
+.prime-mega-intro > span {
+  color: var(--gold-light);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+}
+
+.prime-mega-intro h3 {
+  margin-top: 20px;
+  font-size: 38px;
+  line-height: 0.98;
+}
+
+.prime-mega-intro p {
+  margin-top: 16px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.prime-mega-intro a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  color: var(--gold-light);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.prime-mega-grid {
+  display: grid;
+  gap: 5px;
+  padding: 10px;
+}
+
+.prime-mega-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 14px 10px;
+  border-radius: 10px;
+  transition: background 0.2s ease;
+}
+
+.prime-mega-item:hover {
+  background: var(--cream);
+}
+
+.prime-mega-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  color: var(--primary);
+  background: rgba(9, 59, 45, 0.06);
+  border: 1px solid rgba(9, 59, 45, 0.08);
+  border-radius: 9px;
+}
+
+.prime-mega-item strong {
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.prime-mega-item p {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.prime-mega-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: var(--primary);
+}
+
+/* Mobile Navigation */
+
+.prime-mobile-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--primary);
+  background: rgba(9, 59, 45, 0.05);
+  border: 1px solid rgba(9, 59, 45, 0.12);
+  border-radius: 10px;
+}
+
+.prime-mobile-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(6, 41, 31, 0.45);
+  backdrop-filter: blur(5px);
+}
+
+.prime-mobile-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 28px;
+  right: 28px;
+  z-index: 101;
+  max-height: calc(100dvh - 130px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 24px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 25px 60px rgba(6, 41, 31, 0.18);
+}
+
+.prime-mobile-label {
+  margin-bottom: 15px;
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.2em;
+}
+
+.prime-mobile-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 0;
+  color: var(--primary);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+.prime-mobile-number {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.prime-mobile-text {
+  flex: 1;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.prime-mobile-link.active .prime-mobile-text {
+  font-weight: 700;
+}
+
+.prime-mobile-link.active .prime-mobile-number {
+  color: var(--primary);
+}
+
+.prime-mobile-submenu {
+  overflow: hidden;
+  padding-left: 27px;
+}
+
+.prime-mobile-submenu a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.prime-mobile-quote {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding: 17px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.prime-mobile-quote svg {
+  color: var(--gold-light);
+}
+
+.prime-mobile-tagline {
+  margin-top: 18px;
+  color: var(--muted);
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Responsive Layout */
+
+@media (max-width: 1199px) {
+  .prime-desktop-nav,
+  .prime-quote-button {
+    display: none;
+  }
+
+  .prime-mobile-toggle {
+    display: flex;
+  }
+
+  .prime-nav-shell {
+    min-height: 76px;
+  }
+}
+
+@media (max-width: 640px) {
+  .prime-header {
+    top: 10px;
+    padding-inline: 12px;
+  }
+
+  .prime-header.is-scrolled {
+    top: 6px;
+  }
+
+  .prime-nav-shell {
+    min-height: 66px;
+    padding: 9px 14px;
+    border-radius: 13px;
+  }
+
+  .is-scrolled .prime-nav-shell {
+    min-height: 62px;
+  }
+
+  .prime-logo {
+    width: 120px;
+  }
+
+  .is-scrolled .prime-logo {
+    width: 112px;
+  }
+
+  .prime-mobile-toggle {
+    width: 40px;
+    height: 40px;
+  }
+
+  .prime-mobile-menu {
+    left: 12px;
+    right: 12px;
+    padding: 20px;
+    border-radius: 14px;
+    max-height: calc(100dvh - 100px);
+  }
+
+  .prime-mobile-text {
+    font-size: 25px;
+  }
+
+  .prime-mobile-link {
+    padding-block: 13px;
+  }
+}

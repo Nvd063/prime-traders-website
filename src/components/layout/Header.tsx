@@ -1,0 +1,445 @@
+
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
+
+import {
+  ArrowUpRight,
+  ArrowRight,
+  ChevronDown,
+  Menu,
+  X,
+  Layers3,
+  Package,
+  Sparkles,
+  Boxes,
+} from "lucide-react";
+
+import { siteConfig } from "@/data/site";
+
+const productCategories = [
+  {
+    name: "Rose Petal",
+    description: "Premium everyday tissue products",
+    href: "/products?brand=rose-petal",
+    icon: Layers3,
+  },
+  {
+    name: "TUX",
+    description: "Professional tissue collection",
+    href: "/products?brand=tux",
+    icon: Package,
+  },
+  {
+    name: "Other Brands",
+    description: "Explore our diverse product range",
+    href: "/products?brand=other-brands",
+    icon: Boxes,
+  },
+  {
+    name: "Custom Solutions",
+    description: "Designed exclusively for your brand",
+    href: "/custom-solutions",
+    icon: Sparkles,
+  },
+];
+
+export default function Header() {
+  const pathname = usePathname();
+
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
+  const [mobileProducts, setMobileProducts] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+    };
+
+    handleScroll();
+
+    window.addEventListener("scroll", handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        setProductsOpen(false);
+        setMobileProducts(false);
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1200px)");
+
+    const handleResize = () => {
+      if (media.matches) {
+        setMobileOpen(false);
+        setMobileProducts(false);
+      } else {
+        setProductsOpen(false);
+      }
+    };
+
+    media.addEventListener("change", handleResize);
+
+    return () => {
+      media.removeEventListener("change", handleResize);
+    };
+  }, []);
+
+  const closeMenus = () => {
+    setMobileOpen(false);
+    setProductsOpen(false);
+    setMobileProducts(false);
+  };
+
+  const isActive = (href: string) => {
+    return href === "/"
+      ? pathname === "/"
+      : pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  return (
+    <header
+      className={`prime-header ${scrolled ? "is-scrolled" : ""}`}
+    >
+      <div className="prime-nav-shell">
+
+        {/* Brand Logo */}
+        <Link
+          href="/"
+          className="prime-brand"
+          aria-label="Prime Traders Home"
+          onClick={closeMenus}
+        >
+          <Image
+            src={siteConfig.logo}
+            alt="Prime Traders"
+            width={190}
+            height={85}
+            priority
+            className="prime-logo"
+          />
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav
+          className="prime-desktop-nav"
+          aria-label="Main navigation"
+        >
+          {siteConfig.navigation.map((item) => {
+            if (item.href === "/products") {
+              return (
+                <div
+                  key={item.href}
+                  className="prime-dropdown"
+                  onMouseEnter={() => setProductsOpen(true)}
+                  onMouseLeave={() => setProductsOpen(false)}
+                  onBlur={(event) => {
+                    if (
+                      !event.currentTarget.contains(
+                        event.relatedTarget
+                      )
+                    ) {
+                      setProductsOpen(false);
+                    }
+                  }}
+                >
+                  <button
+                    type="button"
+                    className={`prime-nav-link ${
+                      isActive(item.href) ? "active" : ""
+                    }`}
+                    onClick={() =>
+                      setProductsOpen(!productsOpen)
+                    }
+                    aria-expanded={productsOpen}
+                    aria-controls="products-mega-menu"
+                  >
+                    Products
+
+                    <ChevronDown
+                      size={13}
+                      className={`prime-chevron ${
+                        productsOpen ? "rotated" : ""
+                      }`}
+                    />
+                  </button>
+
+                  <AnimatePresence>
+                    {productsOpen && (
+                      <motion.div
+                        id="products-mega-menu"
+                        className="prime-mega-wrapper"
+                        initial={{ opacity: 0, y: 8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: 8 }}
+                        transition={{ duration: 0.18 }}
+                      >
+                        <div className="prime-mega-menu">
+
+                          <div className="prime-mega-intro">
+                            <span>THE COLLECTION</span>
+
+                            <h3>
+                              Quality in
+                              <br />
+                              every detail.
+                            </h3>
+
+                            <p>
+                              Discover premium tissue and
+                              packaging solutions for your
+                              business.
+                            </p>
+
+                            <Link
+                              href="/products"
+                              onClick={closeMenus}
+                            >
+                              Explore all products
+                              <ArrowUpRight size={16} />
+                            </Link>
+                          </div>
+
+                          <div className="prime-mega-grid">
+                            {productCategories.map((category) => {
+                              const Icon = category.icon;
+
+                              return (
+                                <Link
+                                  key={category.name}
+                                  href={category.href}
+                                  className="prime-mega-item"
+                                  onClick={closeMenus}
+                                >
+                                  <div className="prime-mega-icon">
+                                    <Icon size={22} strokeWidth={1.5} />
+                                  </div>
+
+                                  <div>
+                                    <strong>{category.name}</strong>
+                                    <p>{category.description}</p>
+                                  </div>
+
+                                  <ArrowUpRight
+                                    size={15}
+                                    className="prime-mega-arrow"
+                                  />
+                                </Link>
+                              );
+                            })}
+                          </div>
+
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`prime-nav-link ${
+                  isActive(item.href) ? "active" : ""
+                }`}
+                aria-current={
+                  isActive(item.href) ? "page" : undefined
+                }
+                onClick={closeMenus}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Desktop CTA */}
+        <Link
+          href="/contact?type=quotation"
+          className="prime-quote-button"
+          onClick={closeMenus}
+        >
+          Request a Quote
+          <ArrowUpRight size={17} strokeWidth={1.8} />
+        </Link>
+
+        {/* Mobile Toggle */}
+        <button
+          type="button"
+          className="prime-mobile-toggle"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="prime-mobile-menu"
+          onClick={() => {
+            setMobileOpen(!mobileOpen);
+            setProductsOpen(false);
+          }}
+        >
+          {mobileOpen ? <X size={25} /> : <Menu size={25} />}
+        </button>
+      </div>
+
+      {/* Mobile Navigation */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <>
+            <motion.div
+              className="prime-mobile-backdrop"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={closeMenus}
+              aria-hidden="true"
+            />
+
+            <motion.nav
+              id="prime-mobile-menu"
+              aria-label="Mobile navigation"
+              className="prime-mobile-menu"
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.22 }}
+            >
+              <div className="prime-mobile-label">
+                EXPLORE PRIME TRADERS
+              </div>
+
+              {siteConfig.navigation.map((item, index) => (
+                <div key={item.href}>
+                  {item.href === "/products" ? (
+                    <>
+                      <button
+                        type="button"
+                        className={`prime-mobile-link ${
+                          isActive(item.href) ? "active" : ""
+                        }`}
+                        aria-expanded={mobileProducts}
+                        aria-controls="mobile-product-categories"
+                        onClick={() =>
+                          setMobileProducts(!mobileProducts)
+                        }
+                      >
+                        <span className="prime-mobile-number">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+
+                        <span className="prime-mobile-text">
+                          Products
+                        </span>
+
+                        <ChevronDown
+                          size={19}
+                          className={`prime-chevron ${
+                            mobileProducts ? "rotated" : ""
+                          }`}
+                        />
+                      </button>
+
+                      <AnimatePresence>
+                        {mobileProducts && (
+                          <motion.div
+                            id="mobile-product-categories"
+                            className="prime-mobile-submenu"
+                            initial={{ height: 0, opacity: 0 }}
+                            animate={{ height: "auto", opacity: 1 }}
+                            exit={{ height: 0, opacity: 0 }}
+                          >
+                            <Link
+                              href="/products"
+                              onClick={closeMenus}
+                            >
+                              All Products
+                              <ArrowUpRight size={14} />
+                            </Link>
+
+                            {productCategories.map((category) => (
+                              <Link
+                                key={category.name}
+                                href={category.href}
+                                onClick={closeMenus}
+                              >
+                                {category.name}
+                                <ArrowUpRight size={14} />
+                              </Link>
+                            ))}
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className={`prime-mobile-link ${
+                        isActive(item.href) ? "active" : ""
+                      }`}
+                      onClick={closeMenus}
+                    >
+                      <span className="prime-mobile-number">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+
+                      <span className="prime-mobile-text">
+                        {item.label}
+                      </span>
+
+                      <ArrowUpRight size={17} />
+                    </Link>
+                  )}
+                </div>
+              ))}
+
+              <Link
+                href="/contact?type=quotation"
+                className="prime-mobile-quote"
+                onClick={closeMenus}
+              >
+                Request a Quote
+                <ArrowRight size={19} />
+              </Link>
+
+              <p className="prime-mobile-tagline">
+                Premium Quality, Everyday Comfort.
+              </p>
+            </motion.nav>
+          </>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}
