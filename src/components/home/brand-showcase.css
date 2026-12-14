@@ -310,3 +310,111 @@
     transform: none;
   }
 }
+
+/* ========================================
+   BRAND SHOWCASE — VISIBILITY FIX
+======================================== */
+
+/* Desktop text visibility */
+
+.pt-brand-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(4, 30, 22, 1) 0%,
+    rgba(4, 30, 22, 0.92) 20%,
+    rgba(4, 30, 22, 0.75) 40%,
+    rgba(4, 30, 22, 0.12) 70%,
+    transparent 100%
+  );
+}
+
+.pt-brand-content h3 {
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.pt-brand-category {
+  color: #f5dba2;
+  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.6);
+}
+
+.pt-brand-content p {
+  color: #ffffff;
+}
+
+.pt-brand-action {
+  color: #f5dba2;
+}
+
+/* ========================================
+   MOBILE — FULL IMAGE WITHOUT CROPPING
+======================================== */
+
+@media (max-width: 767px) {
+  .pt-brands-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pt-brand-card {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    aspect-ratio: auto;
+    background: #093b2d;
+    border-radius: 10px;
+  }
+
+  .pt-brand-card .pt-brand-image {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 5 / 3;
+    object-fit: contain;
+    object-position: center;
+    z-index: 0;
+    background: #f8f5ee;
+  }
+
+  .pt-brand-overlay {
+    display: none;
+  }
+
+  .pt-brand-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 13px 10px;
+    background: linear-gradient(
+      145deg,
+      #093b2d,
+      #06291f
+    );
+  }
+
+  .pt-brand-category {
+    font-size: 7px;
+    letter-spacing: 0.06em;
+    color: #e5c98c;
+    text-shadow: none;
+  }
+
+  .pt-brand-content h3 {
+    font-size: clamp(24px, 6.5vw, 32px);
+    margin-block: 8px 12px;
+    color: #ffffff;
+    text-shadow: none;
+  }
+
+  .pt-brand-action {
+    margin-top: auto;
+    padding-top: 10px;
+    font-size: 10px;
+    color: #f5dba2;
+  }
+
+  .pt-brand-card:hover .pt-brand-image {
+    transform: none;
+  }
+}
