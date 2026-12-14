@@ -1,11 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import {
-  ArrowUpRight,
-  ArrowRight,
-  MapPin,
-} from "lucide-react";
+import { ArrowUpRight, ArrowRight, MapPin } from "lucide-react";
 
 import { siteConfig } from "@/data/site";
 
@@ -43,7 +39,6 @@ export default function Footer() {
   return (
     <footer className="pt-footer">
       <div className="pt-footer-container">
-
         {/* Quotation CTA */}
         <div className="pt-footer-cta">
           <div className="pt-footer-cta-content">
@@ -57,15 +52,12 @@ export default function Footer() {
             </h2>
 
             <p>
-              Premium tissue products and customized
-              packaging for your business.
+              Premium tissue products and customized packaging for your
+              business.
             </p>
           </div>
 
-          <Link
-            href="/contact?type=quotation"
-            className="pt-footer-quote"
-          >
+          <Link href="/contact?type=quotation" className="pt-footer-quote">
             Request a Quote
             <ArrowUpRight size={19} />
           </Link>
@@ -73,7 +65,6 @@ export default function Footer() {
 
         {/* Main Footer */}
         <div className="pt-footer-main">
-
           {/* Brand */}
           <div className="pt-footer-brand">
             <Link href="/" aria-label="Prime Traders Home">
@@ -87,9 +78,8 @@ export default function Footer() {
             </Link>
 
             <p>
-              Your trusted partner for premium tissue
-              paper products, bulk supply and customized
-              branding solutions.
+              Your trusted partner for premium tissue paper products, bulk
+              supply and customized branding solutions.
             </p>
 
             <span className="pt-footer-tagline">
@@ -104,9 +94,7 @@ export default function Footer() {
             <ul>
               {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>
-                    {link.label}
-                  </Link>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -119,9 +107,7 @@ export default function Footer() {
             <ul>
               {productLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href}>
-                    {link.label}
-                  </Link>
+                  <Link href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -132,14 +118,11 @@ export default function Footer() {
             <h3>Let's Connect</h3>
 
             <p>
-              Looking for reliable tissue supply or
-              customized packaging for your brand?
+              Looking for reliable tissue supply or customized packaging for
+              your brand?
             </p>
 
-            <Link
-              href="/contact"
-              className="pt-footer-contact-link"
-            >
+            <Link href="/contact" className="pt-footer-contact-link">
               Get in Touch
               <ArrowRight size={16} />
             </Link>
@@ -153,16 +136,10 @@ export default function Footer() {
 
         {/* Bottom Bar */}
         <div className="pt-footer-bottom">
-          <p>
-            © {new Date().getFullYear()} Prime Traders.
-            All rights reserved.
-          </p>
+          <p>© 2026 Prime Traders. All rights reserved.</p>
 
-          <span>
-            Quality in every detail.
-          </span>
+          <span>Quality in every detail.</span>
         </div>
-
       </div>
     </footer>
   );
