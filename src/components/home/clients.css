@@ -1,0 +1,231 @@
+/* ========================================
+   PRIME TRADERS — CLIENT SHOWCASE
+======================================== */
+
+.pt-clients {
+  padding-block: 50px;
+  background: #eee8dc;
+}
+
+.pt-clients-container {
+  width: min(calc(100% - 100px), 1450px);
+  margin-inline: auto;
+}
+
+/* Heading */
+
+.pt-clients-heading {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.pt-clients-eyebrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #85662f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.pt-clients-eyebrow i {
+  width: 24px;
+  height: 1px;
+  background: #b99a59;
+}
+
+.pt-clients-heading h2 {
+  margin-top: 12px;
+  color: #093b2d;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(38px, 4vw, 60px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+}
+
+.pt-clients-heading h2 em {
+  color: #85662f;
+  font-weight: 500;
+}
+
+.pt-clients-heading p {
+  margin-top: 10px;
+  color: #66736b;
+  font-size: 14px;
+}
+
+/* Client Grid */
+
+.pt-clients-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1px;
+  padding: 1px;
+  background: #d9cfba;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.pt-client-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 110px;
+  padding: 20px;
+  background: #f8f5ee;
+  transition: background 0.25s ease;
+}
+
+/* Original Logos */
+
+.pt-client-logo {
+  width: 100%;
+  max-width: 135px;
+  height: 60px;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.8;
+  transition: filter 0.3s ease,
+              opacity 0.3s ease;
+}
+
+/* Demo Brand Names */
+
+.pt-client-name {
+  color: #093b2d;
+  font-family: inherit;
+  font-size: clamp(15px, 1.5vw, 22px);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .pt-client-item:hover {
+    background: #ffffff;
+  }
+
+  .pt-client-item:hover .pt-client-logo {
+    filter: grayscale(0);
+    opacity: 1;
+  }
+}
+
+/* Bottom Link */
+
+.pt-clients-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.pt-clients-bottom a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: #093b2d;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid #b99a59;
+}
+
+.pt-clients-bottom a:focus-visible {
+  outline: 2px solid #85662f;
+  outline-offset: 4px;
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .pt-clients {
+    padding-block: 35px;
+  }
+
+  .pt-clients-container {
+    width: calc(100% - 40px);
+  }
+
+  .pt-clients-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .pt-client-item {
+    min-height: 90px;
+    padding: 15px;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .pt-clients {
+    padding-block: 26px;
+  }
+
+  .pt-clients-container {
+    width: calc(100% - 24px);
+  }
+
+  .pt-clients-heading {
+    margin-bottom: 20px;
+  }
+
+  .pt-clients-eyebrow {
+    font-size: 10px;
+    gap: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .pt-clients-eyebrow i {
+    width: 16px;
+  }
+
+  .pt-clients-heading h2 {
+    font-size: clamp(30px, 8.5vw, 38px);
+    margin-top: 10px;
+  }
+
+  .pt-clients-heading h2 em {
+    display: block;
+  }
+
+  .pt-clients-heading p {
+    font-size: 14px;
+  }
+
+  .pt-clients-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pt-client-item {
+    min-height: 76px;
+    padding: 10px 6px;
+  }
+
+  .pt-client-name {
+    font-size: 14px;
+    font-weight: 650;
+  }
+
+  .pt-client-logo {
+    max-width: 90px;
+    height: 45px;
+  }
+
+  .pt-clients-bottom {
+    margin-top: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-client-item,
+  .pt-client-logo {
+    transition: none;
+  }
+}
