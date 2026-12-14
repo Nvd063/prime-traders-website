@@ -3,12 +3,13 @@
 ======================================== */
 
 .pt-clients {
-  padding-block: 50px;
-  background: #eee8dc;
+  padding-block: 48px;
+  background: #f8f5ee;
+  overflow: hidden;
 }
 
 .pt-clients-container {
-  width: min(calc(100% - 100px), 1450px);
+  width: min(calc(100% - 80px), 1600px);
   margin-inline: auto;
 }
 
@@ -16,7 +17,7 @@
 
 .pt-clients-heading {
   text-align: center;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
 }
 
 .pt-clients-eyebrow {
@@ -51,68 +52,140 @@
   font-weight: 500;
 }
 
-.pt-clients-heading p {
-  margin-top: 10px;
-  color: #66736b;
-  font-size: 14px;
-}
+/* ========================================
+   ANIMATED SHOWCASE
+======================================== */
 
-/* Client Grid */
-
-.pt-clients-grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 1px;
-  padding: 1px;
-  background: #d9cfba;
-  border-radius: 8px;
+.pt-clients-showcase {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   overflow: hidden;
 }
+
+/* Soft fading edges */
+
+.pt-clients-showcase::before,
+.pt-clients-showcase::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 65px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pt-clients-showcase::before {
+  left: 0;
+  background: linear-gradient(
+    to right,
+    #f8f5ee,
+    transparent
+  );
+}
+
+.pt-clients-showcase::after {
+  right: 0;
+  background: linear-gradient(
+    to left,
+    #f8f5ee,
+    transparent
+  );
+}
+
+/* Animation Rows */
+
+.pt-logo-row {
+  width: 100%;
+  overflow: hidden;
+}
+
+.pt-logo-track {
+  display: flex;
+  width: max-content;
+  animation: pt-logo-scroll 38s linear infinite;
+  will-change: transform;
+}
+
+.pt-logo-reverse .pt-logo-track {
+  animation-direction: reverse;
+  animation-duration: 42s;
+}
+
+.pt-logo-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 14px;
+  padding-right: 14px;
+}
+
+/* Logo Cards */
 
 .pt-client-item {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-width: 0;
-  min-height: 110px;
-  padding: 20px;
-  background: #f8f5ee;
-  transition: background 0.25s ease;
+
+  flex-shrink: 0;
+  width: 235px;
+  height: 145px;
+
+  padding: 14px;
+
+  background: #ffffff;
+  border: 1px solid #e6dfd1;
+  border-radius: 12px;
+
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease;
 }
 
-/* Original Logos */
+/* Larger Original Logos */
 
 .pt-client-logo {
-  width: 100%;
-  max-width: 135px;
-  height: 60px;
+  display: block;
+
+  width: 200px;
+  height: 115px;
+
   object-fit: contain;
-  filter: grayscale(100%);
-  opacity: 0.8;
-  transition: filter 0.3s ease,
-              opacity 0.3s ease;
+
+  filter: none;
+  opacity: 1;
+
+  transition: transform 0.35s ease;
 }
 
-/* Demo Brand Names */
-
-.pt-client-name {
-  color: #093b2d;
-  font-family: inherit;
-  font-size: clamp(15px, 1.5vw, 22px);
-  font-weight: 700;
-  text-align: center;
-  line-height: 1.4;
-  overflow-wrap: anywhere;
-}
+/* Desktop Hover */
 
 @media (hover: hover) {
+  .pt-clients-showcase:hover .pt-logo-track {
+    animation-play-state: paused;
+  }
+
   .pt-client-item:hover {
-    background: #ffffff;
+    border-color: #b99a59;
+    background: #fcfaf5;
   }
 
   .pt-client-item:hover .pt-client-logo {
-    filter: grayscale(0);
-    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* Seamless Animation */
+
+@keyframes pt-logo-scroll {
+  from {
+    transform: translateX(0);
+  }
+
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -121,7 +194,7 @@
 .pt-clients-bottom {
   display: flex;
   justify-content: center;
-  margin-top: 20px;
+  margin-top: 22px;
 }
 
 .pt-clients-bottom a {
@@ -129,9 +202,11 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
+
   color: #093b2d;
   font-size: 14px;
   font-weight: 600;
+
   border-bottom: 1px solid #b99a59;
 }
 
@@ -140,40 +215,47 @@
   outline-offset: 4px;
 }
 
-/* Tablet */
+/* ========================================
+   TABLET
+======================================== */
 
 @media (max-width: 1024px) {
   .pt-clients {
-    padding-block: 35px;
+    padding-block: 36px;
   }
 
   .pt-clients-container {
     width: calc(100% - 40px);
   }
 
-  .pt-clients-grid {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  .pt-client-item {
+    width: 195px;
+    height: 125px;
+    padding: 10px;
   }
 
-  .pt-client-item {
-    min-height: 90px;
-    padding: 15px;
+  .pt-client-logo {
+    width: 170px;
+    height: 100px;
   }
 }
 
-/* Mobile */
+/* ========================================
+   MOBILE
+======================================== */
 
 @media (max-width: 767px) {
   .pt-clients {
-    padding-block: 26px;
+    padding-block: 28px;
   }
 
   .pt-clients-container {
-    width: calc(100% - 24px);
+    width: 100%;
   }
 
   .pt-clients-heading {
-    margin-bottom: 20px;
+    padding-inline: 15px;
+    margin-bottom: 22px;
   }
 
   .pt-clients-eyebrow {
@@ -195,27 +277,38 @@
     display: block;
   }
 
-  .pt-clients-heading p {
-    font-size: 14px;
+  .pt-clients-showcase {
+    gap: 8px;
   }
 
-  .pt-clients-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .pt-logo-group {
+    gap: 8px;
+    padding-right: 8px;
   }
 
   .pt-client-item {
-    min-height: 76px;
-    padding: 10px 6px;
-  }
-
-  .pt-client-name {
-    font-size: 14px;
-    font-weight: 650;
+    width: 155px;
+    height: 110px;
+    padding: 8px;
+    border-radius: 8px;
   }
 
   .pt-client-logo {
-    max-width: 90px;
-    height: 45px;
+    width: 135px;
+    height: 90px;
+  }
+
+  .pt-clients-showcase::before,
+  .pt-clients-showcase::after {
+    width: 18px;
+  }
+
+  .pt-logo-track {
+    animation-duration: 30s;
+  }
+
+  .pt-logo-reverse .pt-logo-track {
+    animation-duration: 34s;
   }
 
   .pt-clients-bottom {
@@ -223,9 +316,33 @@
   }
 }
 
+/* Accessibility */
+
 @media (prefers-reduced-motion: reduce) {
+  .pt-logo-track {
+    animation: none;
+    will-change: auto;
+    width: 100%;
+  }
+
+  .pt-logo-group {
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .pt-logo-group[aria-hidden="true"] {
+    display: none;
+  }
+
   .pt-client-item,
   .pt-client-logo {
     transition: none;
+  }
+
+  .pt-clients-showcase::before,
+  .pt-clients-showcase::after {
+    display: none;
   }
 }

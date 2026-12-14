@@ -1,26 +1,23 @@
 export type Client = {
   name: string;
-  logo: string | null;
+  logo: string;
 };
 
 export const clients: Client[] = [
-  { name: "KFC", logo: "/images/clients/client-01.webp" },
-  { name: "McDonald's", logo: "/images/clients/client-02.webp" },
-  { name: "Pizza Hut", logo: "/images/clients/client-03.webp" },
-  { name: "Hardee's", logo: "/images/clients/client-04.webp" },
-  { name: "OPTP", logo: "/images/clients/client-05.webp" },
-  { name: "Cheezious", logo: "/images/clients/client-06.webp" },
+  { name: "AFOHS Club", logo: "/images/clients/afohs-club.webp" },
+  { name: "Al Hadiq Food", logo: "/images/clients/al-hadiq-food.webp" },
+  { name: "Al Khan", logo: "/images/clients/al-khan.webp" },
+  { name: "Butt Karahi", logo: "/images/clients/butt-karahi.webp" },
   { name: "Gloria Jean's", logo: "/images/clients/client-07.webp" },
   { name: "Second Cup", logo: "/images/clients/client-08.webp" },
-  { name: "Pearl Continental", logo: "/images/clients/client-09.webp" },
-  { name: "Marriott", logo: "/images/clients/client-10.webp" },
-  { name: "Layers", logo: "/images/clients/client-11.webp" },
-  { name: "Bundu Khan", logo: "/images/clients/client-12.webp" },
+  { name: "Evercare Hospital", logo: "/images/clients/evercare-hospital.webp" },
+  { name: "Fri Chicks", logo: "/images/clients/fri-chicks.webp" },
+  { name: "HN Foods", logo: "/images/clients/hn-foods.webp" },
+  { name: "Howdy", logo: "/images/clients/howdy.webp" },
+  { name: "JDW Sugar Mills", logo: "/images/clients/jdw-sugar-mills.webp" },
+  { name: "Madeehas Salon", logo: "/images/clients/madeehas-salon.webp" },
+  { name: "Mei Kong", logo: "/images/clients/mei-kong.webp" },
+  { name: "NY 212", logo: "/images/clients/ny-212.webp" },
+  { name: "V Grow", logo: "/images/clients/v-gro.webp" },
+  { name: "Wateen", logo: "/images/clients/wateen.webp" },
 ];
-
-
-// {
-//   name: "Actual Client Name",
-//   logo: "/images/clients/client-01.webp",
-// }
-
