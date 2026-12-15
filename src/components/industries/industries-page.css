@@ -1,0 +1,688 @@
+/* ========================================
+   PRIME TRADERS — INDUSTRIES PAGE
+======================================== */
+
+.pt-industries-page {
+  --ip-green: #093b2d;
+  --ip-dark: #062b21;
+  --ip-gold: #b99a59;
+  --ip-gold-light: #e5c98c;
+  --ip-cream: #f8f5ee;
+  --ip-border: #ded8cb;
+  --ip-muted: #66736b;
+
+  background: var(--ip-cream);
+  overflow: hidden;
+}
+
+.pt-ip-container {
+  width: min(calc(100% - 100px), 1450px);
+  margin-inline: auto;
+}
+
+.pt-ip-eyebrow {
+  display: inline-block;
+  color: #8b6c35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.pt-industries-page h1,
+.pt-industries-page h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.pt-industries-page h2 em {
+  color: #96743b;
+  font-weight: 500;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.pt-ip-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  padding-block: 145px 48px;
+
+  background: linear-gradient(
+    120deg,
+    #062b21,
+    #093b2d 60%,
+    #19523f
+  );
+
+  color: white;
+  text-align: center;
+}
+
+.pt-ip-hero::before,
+.pt-ip-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 500px;
+  height: 500px;
+  border: 1px solid rgba(229, 201, 140, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 35px rgba(229, 201, 140, 0.025),
+    0 0 0 75px rgba(229, 201, 140, 0.025);
+
+  pointer-events: none;
+}
+
+.pt-ip-hero::before {
+  left: -300px;
+  bottom: -300px;
+}
+
+.pt-ip-hero::after {
+  right: -250px;
+  top: -300px;
+}
+
+.pt-ip-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 22px;
+  color: #c7d5cc;
+  font-size: 13px;
+}
+
+.pt-ip-breadcrumb a:hover {
+  color: var(--ip-gold-light);
+}
+
+.pt-ip-hero .pt-ip-eyebrow,
+.pt-ip-custom .pt-ip-eyebrow {
+  color: var(--ip-gold-light);
+}
+
+.pt-ip-hero h1 {
+  margin-block: 12px 16px;
+  font-size: clamp(48px, 5.5vw, 82px);
+  line-height: 1;
+}
+
+.pt-ip-hero h1 em {
+  display: block;
+  color: var(--ip-gold-light);
+  font-weight: 500;
+}
+
+.pt-ip-hero p {
+  max-width: 560px;
+  margin-inline: auto;
+  color: #d5e0d9;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.pt-ip-hero .pt-ip-container {
+  animation: pt-ip-enter 0.7s ease both;
+}
+
+/* Buttons */
+
+.pt-ip-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 48px;
+  padding: 13px 21px;
+
+  border: 1px solid var(--ip-gold-light);
+  border-radius: 7px;
+
+  background: var(--ip-gold-light);
+  color: var(--ip-dark);
+
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pt-ip-button svg {
+  flex-shrink: 0;
+}
+
+.pt-ip-hero .pt-ip-button {
+  margin-top: 24px;
+}
+
+/* ========================================
+   INDUSTRIES COLLECTION
+======================================== */
+
+.pt-ip-collection {
+  padding-block: 42px;
+}
+
+.pt-ip-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.pt-ip-heading h2 {
+  margin-top: 8px;
+  color: var(--ip-green);
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.1;
+}
+
+.pt-ip-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+/* Industry Card */
+
+.pt-ip-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  padding: 24px;
+
+  background: #fffdf8;
+  border: 1px solid var(--ip-border);
+  border-radius: 12px;
+
+  animation: pt-ip-enter 0.5s ease both;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pt-ip-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 17px;
+}
+
+.pt-ip-icon {
+  display: grid;
+  place-items: center;
+
+  width: 54px;
+  height: 54px;
+
+  background: rgba(9, 59, 45, 0.06);
+  border: 1px solid rgba(9, 59, 45, 0.09);
+  border-radius: 10px;
+
+  color: var(--ip-green);
+}
+
+.pt-ip-number {
+  color: #a18b61;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: 32px;
+}
+
+.pt-ip-card h3 {
+  margin-bottom: 8px;
+  color: var(--ip-green);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.pt-ip-card > p {
+  color: var(--ip-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* Recommended Products */
+
+.pt-ip-products {
+  margin-block: 19px;
+}
+
+.pt-ip-products-label {
+  color: #8b6c35;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 0.09em;
+}
+
+.pt-ip-products ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-ip-products li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--ip-green);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.pt-ip-products li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: #94733a;
+}
+
+/* Inquiry Link */
+
+.pt-ip-card-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 12px;
+
+  border-top: 1px solid var(--ip-border);
+
+  color: #128c4a;
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.pt-ip-card-link svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+/* ========================================
+   CUSTOM PACKAGING
+======================================== */
+
+.pt-ip-custom {
+  padding-block: 34px;
+  background: var(--ip-green);
+  border-block: 1px solid var(--ip-gold);
+}
+
+.pt-ip-custom-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.pt-ip-custom h2 {
+  margin-block: 9px;
+  color: white;
+  font-size: clamp(34px, 4vw, 55px);
+  line-height: 1.1;
+}
+
+.pt-ip-custom h2 em {
+  color: var(--ip-gold-light);
+}
+
+.pt-ip-custom p {
+  color: #d5e0d9;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.pt-ip-custom .pt-ip-button {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   FINAL CTA
+======================================== */
+
+.pt-ip-cta {
+  padding-block: 35px;
+}
+
+.pt-ip-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+
+  padding: 25px 30px;
+
+  background: #fffdf8;
+  border: 1px solid var(--ip-border);
+  border-radius: 12px;
+}
+
+.pt-ip-cta h2 {
+  color: var(--ip-green);
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.1;
+}
+
+.pt-ip-cta p {
+  margin-top: 8px;
+  color: var(--ip-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pt-ip-contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  min-height: 48px;
+  padding: 13px 19px;
+
+  background: var(--ip-green);
+  color: white;
+  border: 1px solid var(--ip-green);
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+
+  flex-shrink: 0;
+  transition: background 0.25s ease;
+}
+
+.pt-ip-contact-button svg {
+  flex-shrink: 0;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes pt-ip-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) {
+  .pt-ip-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--ip-gold);
+    box-shadow: 0 10px 25px rgba(9, 59, 45, 0.07);
+  }
+
+  .pt-ip-card-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  .pt-ip-button:hover {
+    background: #f2dba6;
+    transform: translateY(-2px);
+  }
+
+  .pt-ip-contact-button:hover {
+    background: var(--ip-dark);
+  }
+}
+
+.pt-industries-page a:focus-visible {
+  outline: 2px solid var(--ip-gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .pt-ip-container {
+    width: calc(100% - 40px);
+  }
+
+  .pt-ip-hero {
+    padding-top: 120px;
+  }
+
+  .pt-ip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .pt-ip-card {
+    padding: 20px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .pt-ip-container {
+    width: calc(100% - 28px);
+  }
+
+  .pt-ip-hero {
+    padding-block: 100px 28px;
+  }
+
+  .pt-ip-breadcrumb {
+    margin-bottom: 17px;
+    font-size: 12px;
+  }
+
+  .pt-ip-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .pt-ip-hero h1 {
+    font-size: clamp(36px, 9.5vw, 52px);
+    line-height: 1.05;
+    margin-block: 12px;
+  }
+
+  .pt-ip-hero p {
+    max-width: 350px;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .pt-ip-hero .pt-ip-button {
+    margin-top: 18px;
+  }
+
+  .pt-ip-button {
+    min-height: 44px;
+    padding: 11px 15px;
+    font-size: 12px;
+  }
+
+  /* Collection */
+
+  .pt-ip-collection {
+    padding-block: 28px;
+  }
+
+  .pt-ip-heading {
+    margin-bottom: 20px;
+  }
+
+  .pt-ip-heading h2 {
+    font-size: clamp(31px, 8vw, 42px);
+  }
+
+  .pt-ip-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .pt-ip-card {
+    padding: 13px;
+    border-radius: 9px;
+  }
+
+  .pt-ip-card-top {
+    margin-bottom: 12px;
+  }
+
+  .pt-ip-icon {
+    width: 39px;
+    height: 39px;
+    border-radius: 7px;
+  }
+
+  .pt-ip-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .pt-ip-number {
+    font-size: 24px;
+  }
+
+  .pt-ip-card h3 {
+    font-size: 16px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+  }
+
+  .pt-ip-card > p {
+    font-size: 12px;
+    line-height: 1.6;
+  }
+
+  .pt-ip-products {
+    margin-block: 13px;
+  }
+
+  .pt-ip-products-label {
+    font-size: 9px;
+    letter-spacing: 0.02em;
+  }
+
+  .pt-ip-products ul {
+    gap: 8px;
+    margin-top: 9px;
+  }
+
+  .pt-ip-products li {
+    font-size: 12px;
+    gap: 5px;
+  }
+
+  .pt-ip-products li svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pt-ip-card-link {
+    min-height: 42px;
+    padding-top: 8px;
+    font-size: 12px;
+  }
+
+  .pt-ip-card-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Custom Packaging */
+
+  .pt-ip-custom {
+    padding-block: 25px;
+  }
+
+  .pt-ip-custom-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 17px;
+  }
+
+  .pt-ip-custom h2 {
+    font-size: 35px;
+  }
+
+  .pt-ip-custom p {
+    font-size: 13px;
+  }
+
+  /* Final CTA */
+
+  .pt-ip-cta {
+    padding-block: 24px;
+  }
+
+  .pt-ip-cta-inner {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 15px;
+    gap: 16px;
+  }
+
+  .pt-ip-cta h2 {
+    font-size: 30px;
+  }
+
+  .pt-ip-cta p {
+    font-size: 13px;
+  }
+
+  .pt-ip-contact-button {
+    min-height: 44px;
+    font-size: 12px;
+  }
+}
+
+/* Small Mobile */
+
+@media (max-width: 359px) {
+  .pt-ip-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .pt-ip-card {
+    padding: 16px;
+  }
+
+  .pt-ip-card > p,
+  .pt-ip-products li {
+    font-size: 13px;
+  }
+}
+
+/* Reduced Motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-industries-page *,
+  .pt-industries-page *::before,
+  .pt-industries-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
