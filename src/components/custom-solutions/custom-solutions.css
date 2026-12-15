@@ -1,0 +1,742 @@
+/* ========================================
+   PRIME TRADERS — CUSTOM SOLUTIONS
+======================================== */
+
+.pt-custom {
+  --cs-green: #093b2d;
+  --cs-dark: #062b21;
+  --cs-gold: #b99a59;
+  --cs-gold-light: #e5c98c;
+  --cs-cream: #f8f5ee;
+  --cs-border: #ded8cb;
+  --cs-muted: #66736b;
+
+  background: var(--cs-cream);
+  overflow: hidden;
+}
+
+.pt-custom-container {
+  width: min(calc(100% - 100px), 1450px);
+  margin-inline: auto;
+}
+
+.pt-custom-eyebrow {
+  display: inline-block;
+  color: #8b6c35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+}
+
+.pt-custom h1,
+.pt-custom h2 {
+  font-family:
+    var(--font-cormorant),
+    Georgia,
+    serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.pt-custom h2 em {
+  color: #96743b;
+  font-weight: 500;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.pt-custom-hero {
+  position: relative;
+  isolation: isolate;
+  padding-block: 145px 45px;
+  background: linear-gradient(
+    125deg,
+    #062b21,
+    #093b2d 65%,
+    #19523f
+  );
+  color: white;
+}
+
+.pt-custom-decoration {
+  position: absolute;
+  z-index: -1;
+  width: 650px;
+  height: 650px;
+  top: -320px;
+  right: -180px;
+  border: 1px solid rgba(229, 201, 140, 0.18);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 40px rgba(229, 201, 140, 0.025),
+    0 0 0 85px rgba(229, 201, 140, 0.025);
+  pointer-events: none;
+}
+
+.pt-custom-hero-inner {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: clamp(30px, 5vw, 85px);
+}
+
+.pt-custom-hero-content {
+  animation: pt-custom-enter 0.7s ease both;
+}
+
+.pt-custom-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 25px;
+  color: #c7d5cc;
+  font-size: 13px;
+}
+
+.pt-custom-breadcrumb a:hover {
+  color: var(--cs-gold-light);
+}
+
+.pt-custom-hero .pt-custom-eyebrow,
+.pt-custom-cta .pt-custom-eyebrow,
+.pt-custom-industries .pt-custom-eyebrow {
+  color: var(--cs-gold-light);
+}
+
+.pt-custom-hero h1 {
+  margin-block: 15px 18px;
+  font-size: clamp(55px, 5.5vw, 88px);
+  line-height: 0.98;
+}
+
+.pt-custom-hero h1 em {
+  display: block;
+  color: var(--cs-gold-light);
+  font-weight: 500;
+}
+
+.pt-custom-hero-content > p {
+  max-width: 450px;
+  color: #d5e0d9;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.pt-custom-primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  min-height: 49px;
+  padding: 13px 22px;
+  border: 1px solid var(--cs-gold-light);
+  border-radius: 7px;
+  background: var(--cs-gold-light);
+  color: var(--cs-dark);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.pt-custom-hero .pt-custom-primary-button {
+  margin-top: 25px;
+}
+
+.pt-custom-primary-button svg {
+  flex-shrink: 0;
+}
+
+.pt-custom-hero-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid rgba(229, 201, 140, 0.4);
+  border-radius: 14px;
+  background: #f8f5ee;
+  animation: pt-custom-enter 0.8s 0.1s ease both;
+}
+
+.pt-custom-hero-image {
+  object-fit: contain;
+  padding: 8px;
+}
+
+/* ========================================
+   SECTION HEADINGS
+======================================== */
+
+.pt-custom-section-heading {
+  max-width: 650px;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+
+.pt-custom-section-heading h2 {
+  margin-block: 8px 10px;
+  color: var(--cs-green);
+  font-size: clamp(36px, 4vw, 58px);
+  line-height: 1.1;
+}
+
+.pt-custom-section-heading p {
+  color: var(--cs-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   SOLUTION CARDS
+======================================== */
+
+.pt-custom-solutions {
+  padding-block: 45px;
+}
+
+.pt-custom-solutions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pt-custom-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 25px;
+  background: #fffdf8;
+  border: 1px solid var(--cs-border);
+  border-radius: 12px;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.pt-custom-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.pt-custom-card-icon {
+  display: grid;
+  place-items: center;
+  width: 53px;
+  height: 53px;
+  border-radius: 9px;
+  background: rgba(9, 59, 45, 0.06);
+  border: 1px solid rgba(9, 59, 45, 0.09);
+  color: var(--cs-green);
+}
+
+.pt-custom-card-number {
+  color: #a18b61;
+  font-family:
+    var(--font-cormorant),
+    Georgia,
+    serif;
+  font-size: 30px;
+}
+
+.pt-custom-card h3 {
+  margin-bottom: 10px;
+  color: var(--cs-green);
+  font-size: 19px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.pt-custom-card > p {
+  color: var(--cs-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.pt-custom-features {
+  display: grid;
+  gap: 11px;
+  margin-block: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-custom-features li {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--cs-green);
+  font-size: 13px;
+}
+
+.pt-custom-features svg {
+  flex-shrink: 0;
+  color: #94733a;
+}
+
+.pt-custom-card-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--cs-border);
+  color: var(--cs-green);
+  font-size: 13px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.pt-custom-card-link svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+/* ========================================
+   INDUSTRIES
+======================================== */
+
+.pt-custom-industries {
+  padding-block: 32px;
+  background: var(--cs-green);
+  border-block: 1px solid var(--cs-gold);
+}
+
+.pt-custom-industries-inner {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 35px;
+}
+
+.pt-custom-industries-heading h2 {
+  margin-top: 10px;
+  color: white;
+  font-size: clamp(36px, 4vw, 54px);
+  line-height: 1.05;
+}
+
+.pt-custom-industries-heading h2 em {
+  display: block;
+  color: var(--cs-gold-light);
+}
+
+.pt-custom-industries-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.pt-custom-industry {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(229, 201, 140, 0.16);
+  border-radius: 6px;
+  color: #edf1ed;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.pt-custom-industry svg {
+  flex-shrink: 0;
+  color: var(--cs-gold-light);
+}
+
+/* ========================================
+   ORDER PROCESS
+======================================== */
+
+.pt-custom-process {
+  padding-block: 42px;
+}
+
+.pt-custom-process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pt-custom-process-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+  padding: 20px;
+  border: 1px solid var(--cs-border);
+  border-radius: 9px;
+  background: #fffdf8;
+}
+
+.pt-custom-step-number {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--cs-green);
+  color: var(--cs-gold-light);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pt-custom-process-step h3 {
+  margin-bottom: 7px;
+  color: var(--cs-green);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.pt-custom-process-step p {
+  color: var(--cs-muted);
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* ========================================
+   FINAL CTA
+======================================== */
+
+.pt-custom-cta {
+  padding-block: 34px;
+  background: var(--cs-dark);
+  border-top: 2px solid var(--cs-gold);
+}
+
+.pt-custom-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.pt-custom-cta h2 {
+  margin-block: 8px;
+  color: white;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.1;
+}
+
+.pt-custom-cta h2 em {
+  color: var(--cs-gold-light);
+}
+
+.pt-custom-cta p {
+  color: #cbd8cf;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ========================================
+   ANIMATIONS & ACCESSIBILITY
+======================================== */
+
+@keyframes pt-custom-enter {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (hover: hover) {
+  .pt-custom-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cs-gold);
+    box-shadow: 0 10px 28px rgba(6, 43, 33, 0.07);
+  }
+
+  .pt-custom-card-link:hover svg {
+    transform: translate(3px, -3px);
+  }
+
+  .pt-custom-primary-button:hover {
+    background: #f2dba6;
+    transform: translateY(-2px);
+  }
+}
+
+.pt-custom a:focus-visible {
+  outline: 2px solid var(--cs-gold);
+  outline-offset: 4px;
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .pt-custom-container {
+    width: calc(100% - 40px);
+  }
+
+  .pt-custom-hero {
+    padding-top: 120px;
+  }
+
+  .pt-custom-hero-inner {
+    gap: 25px;
+  }
+
+  .pt-custom-hero h1 {
+    font-size: clamp(45px, 6vw, 65px);
+  }
+
+  .pt-custom-card {
+    padding: 18px;
+  }
+
+  .pt-custom-card h3 {
+    font-size: 17px;
+  }
+
+  .pt-custom-process-step {
+    padding: 15px;
+    gap: 10px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .pt-custom-container {
+    width: calc(100% - 28px);
+  }
+
+  .pt-custom-hero {
+    padding-block: 100px 24px;
+  }
+
+  .pt-custom-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .pt-custom-hero-content {
+    text-align: center;
+  }
+
+  .pt-custom-breadcrumb {
+    justify-content: center;
+    margin-bottom: 17px;
+    font-size: 12px;
+  }
+
+  .pt-custom-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .pt-custom-hero h1 {
+    margin-block: 12px;
+    font-size: clamp(43px, 11vw, 58px);
+  }
+
+  .pt-custom-hero-content > p {
+    max-width: 350px;
+    margin-inline: auto;
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  .pt-custom-hero .pt-custom-primary-button {
+    margin-top: 18px;
+  }
+
+  .pt-custom-primary-button {
+    min-height: 44px;
+    padding: 11px 17px;
+    font-size: 13px;
+  }
+
+  .pt-custom-hero-media {
+    aspect-ratio: 16 / 10;
+    border-radius: 9px;
+  }
+
+  .pt-custom-hero-image {
+    padding: 3px;
+    object-fit: contain;
+  }
+
+  /* Solutions */
+
+  .pt-custom-solutions,
+  .pt-custom-process {
+    padding-block: 28px;
+  }
+
+  .pt-custom-section-heading {
+    margin-bottom: 20px;
+  }
+
+  .pt-custom-section-heading h2 {
+    font-size: clamp(33px, 8vw, 42px);
+    margin-block: 7px;
+  }
+
+  .pt-custom-section-heading p {
+    font-size: 13px;
+  }
+
+  .pt-custom-solutions-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .pt-custom-card {
+    padding: 17px;
+    border-radius: 9px;
+  }
+
+  .pt-custom-card-top {
+    margin-bottom: 12px;
+  }
+
+  .pt-custom-card-icon {
+    width: 43px;
+    height: 43px;
+  }
+
+  .pt-custom-card-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .pt-custom-card-number {
+    font-size: 25px;
+  }
+
+  .pt-custom-card h3 {
+    margin-bottom: 6px;
+    font-size: 18px;
+  }
+
+  .pt-custom-card > p {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .pt-custom-features {
+    gap: 8px;
+    margin-block: 14px;
+  }
+
+  .pt-custom-card-link {
+    padding-top: 8px;
+    min-height: 40px;
+  }
+
+  /* Industries */
+
+  .pt-custom-industries {
+    padding-block: 25px;
+  }
+
+  .pt-custom-industries-inner {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .pt-custom-industries-heading {
+    text-align: center;
+  }
+
+  .pt-custom-industries-heading h2 {
+    font-size: 37px;
+  }
+
+  .pt-custom-industries-grid {
+    gap: 8px;
+  }
+
+  .pt-custom-industry {
+    padding: 10px;
+    min-height: 48px;
+    gap: 7px;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .pt-custom-industry svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* Process */
+
+  .pt-custom-process-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+
+  .pt-custom-process-step {
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .pt-custom-step-number {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .pt-custom-process-step h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .pt-custom-process-step p {
+    font-size: 13px;
+  }
+
+  /* CTA */
+
+  .pt-custom-cta {
+    padding-block: 26px;
+  }
+
+  .pt-custom-cta-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 18px;
+  }
+
+  .pt-custom-cta h2 {
+    font-size: 35px;
+  }
+
+  .pt-custom-cta p {
+    font-size: 13px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-custom *,
+  .pt-custom *::before,
+  .pt-custom *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
