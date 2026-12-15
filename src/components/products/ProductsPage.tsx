@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-
+import { useRouter } from "next/navigation";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -102,6 +102,7 @@ export default function ProductsPage({
 
   const [category, setCategory] = useState<CategoryFilter>("all");
 
+  const router = useRouter();
   const [search, setSearch] = useState("");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
@@ -142,6 +143,10 @@ export default function ProductsPage({
     setCategory("all");
     setSearch("");
     setVisibleCount(PAGE_SIZE);
+
+    router.replace(value === "all" ? "/products" : `/products?brand=${value}`, {
+      scroll: false,
+    });
   }
 
   function changeCategory(value: CategoryFilter) {
@@ -150,12 +155,8 @@ export default function ProductsPage({
   }
 
   function resetFilters() {
-    setBrand("all");
-    setCategory("all");
-    setSearch("");
-    setVisibleCount(PAGE_SIZE);
+    changeBrand("all");
   }
-
   function changeSearch(value: string) {
     setSearch(value);
     setVisibleCount(PAGE_SIZE);

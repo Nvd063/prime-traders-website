@@ -177,23 +177,34 @@ export default function Header() {
                     }
                   }}
                 >
-                  <button
-                    type="button"
-                    className={`prime-nav-link ${
-                      isActive(item.href) ? "active" : ""
-                    }`}
-                    onClick={() => setProductsOpen(!productsOpen)}
-                    aria-expanded={productsOpen}
-                    aria-controls="products-mega-menu"
-                  >
-                    Products
-                    <ChevronDown
-                      size={13}
-                      className={`prime-chevron ${
-                        productsOpen ? "rotated" : ""
+                  <div className="prime-products-trigger">
+                    <Link
+                      href="/products"
+                      className={`prime-nav-link ${
+                        isActive(item.href) ? "active" : ""
                       }`}
-                    />
-                  </button>
+                      aria-current={isActive(item.href) ? "page" : undefined}
+                      onClick={closeMenus}
+                    >
+                      Products
+                    </Link>
+
+                    <button
+                      type="button"
+                      className="prime-products-arrow"
+                      aria-label="Toggle product categories"
+                      aria-expanded={productsOpen}
+                      aria-controls="products-mega-menu"
+                      onClick={() => setProductsOpen((prev) => !prev)}
+                    >
+                      <ChevronDown
+                        size={13}
+                        className={`prime-chevron ${
+                          productsOpen ? "rotated" : ""
+                        }`}
+                      />
+                    </button>
+                  </div>
 
                   <AnimatePresence>
                     {productsOpen && (
@@ -332,28 +343,44 @@ export default function Header() {
                 <div key={item.href}>
                   {item.href === "/products" ? (
                     <>
-                      <button
-                        type="button"
-                        className={`prime-mobile-link ${
+                      <div
+                        className={`prime-mobile-product-row ${
                           isActive(item.href) ? "active" : ""
                         }`}
-                        aria-expanded={mobileProducts}
-                        aria-controls="mobile-product-categories"
-                        onClick={() => setMobileProducts(!mobileProducts)}
                       >
-                        <span className="prime-mobile-number">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-
-                        <span className="prime-mobile-text">Products</span>
-
-                        <ChevronDown
-                          size={19}
-                          className={`prime-chevron ${
-                            mobileProducts ? "rotated" : ""
+                        <Link
+                          href="/products"
+                          className={`prime-mobile-link ${
+                            isActive(item.href) ? "active" : ""
                           }`}
-                        />
-                      </button>
+                          aria-current={
+                            isActive(item.href) ? "page" : undefined
+                          }
+                          onClick={closeMenus}
+                        >
+                          <span className="prime-mobile-number">
+                            {String(index + 1).padStart(2, "0")}
+                          </span>
+
+                          <span className="prime-mobile-text">Products</span>
+                        </Link>
+
+                        <button
+                          type="button"
+                          className="prime-mobile-products-arrow"
+                          aria-label="Toggle product categories"
+                          aria-expanded={mobileProducts}
+                          aria-controls="mobile-product-categories"
+                          onClick={() => setMobileProducts((prev) => !prev)}
+                        >
+                          <ChevronDown
+                            size={19}
+                            className={`prime-chevron ${
+                              mobileProducts ? "rotated" : ""
+                            }`}
+                          />
+                        </button>
+                      </div>
 
                       <AnimatePresence>
                         {mobileProducts && (

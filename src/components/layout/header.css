@@ -516,3 +516,84 @@
     width: 170px;
   }
 }
+
+/* ========================================
+   CLICKABLE PRODUCTS NAVIGATION
+======================================== */
+
+/* Desktop */
+
+.prime-products-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.prime-products-trigger .prime-nav-link {
+  cursor: pointer;
+}
+
+.prime-products-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 3px;
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+
+  cursor: pointer;
+}
+
+.prime-dropdown:hover .prime-nav-link {
+  color: var(--primary);
+}
+
+.prime-dropdown:hover .prime-nav-link::after {
+  width: 100%;
+}
+
+/* Mobile */
+
+.prime-mobile-product-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.prime-mobile-product-row .prime-mobile-link {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 0;
+}
+
+.prime-mobile-products-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--primary);
+
+  cursor: pointer;
+}
+
+.prime-mobile-products-arrow:hover {
+  background: rgba(9, 59, 45, 0.06);
+}
+
+/* Keyboard Accessibility */
+
+.prime-products-arrow:focus-visible,
+.prime-mobile-products-arrow:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
