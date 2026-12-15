@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-
+import CustomPortfolio from "./CustomPortfolio";
 import {
   ArrowUpRight,
   ChevronRight,
@@ -103,30 +103,20 @@ const process = [
 export default function CustomSolutionsPage() {
   return (
     <main className="pt-custom">
-
       {/* ================= HERO ================= */}
 
       <section className="pt-custom-hero">
         <div className="pt-custom-decoration" />
 
         <div className="pt-custom-container pt-custom-hero-inner">
-
           <div className="pt-custom-hero-content">
-
-            <nav
-              className="pt-custom-breadcrumb"
-              aria-label="Breadcrumb"
-            >
+            <nav className="pt-custom-breadcrumb" aria-label="Breadcrumb">
               <Link href="/">Home</Link>
               <ChevronRight size={13} />
-              <span aria-current="page">
-                Custom Solutions
-              </span>
+              <span aria-current="page">Custom Solutions</span>
             </nav>
 
-            <span className="pt-custom-eyebrow">
-              DESIGNED FOR YOUR BRAND
-            </span>
+            <span className="pt-custom-eyebrow">DESIGNED FOR YOUR BRAND</span>
 
             <h1>
               Your Brand.
@@ -134,8 +124,8 @@ export default function CustomSolutionsPage() {
             </h1>
 
             <p>
-              Personalized tissue packaging and wholesale
-              solutions designed around your business.
+              Personalized tissue packaging and wholesale solutions designed
+              around your business.
             </p>
 
             <a
@@ -147,11 +137,9 @@ export default function CustomSolutionsPage() {
               Request a Quote
               <ArrowUpRight size={18} />
             </a>
-
           </div>
 
           <div className="pt-custom-hero-media">
-
             <Image
               src="/images/custom-packaging.webp"
               alt="Customized branded tissue packaging by Prime Traders"
@@ -160,47 +148,35 @@ export default function CustomSolutionsPage() {
               sizes="(max-width: 767px) 100vw, 50vw"
               className="pt-custom-hero-image"
             />
-
           </div>
-
         </div>
       </section>
+
+      {/* ================= PORTFOLIO ================= */}
+
+      <CustomPortfolio />
 
       {/* ================= SOLUTIONS ================= */}
 
       <section className="pt-custom-solutions">
-
         <div className="pt-custom-container">
-
           <div className="pt-custom-section-heading">
-
-            <span className="pt-custom-eyebrow">
-              OUR CUSTOM SOLUTIONS
-            </span>
+            <span className="pt-custom-eyebrow">OUR CUSTOM SOLUTIONS</span>
 
             <h2>
               Made for <em>Your Business.</em>
             </h2>
 
-            <p>
-              Practical tissue solutions with a personalized touch.
-            </p>
-
+            <p>Practical tissue solutions with a personalized touch.</p>
           </div>
 
           <div className="pt-custom-solutions-grid">
-
             {solutions.map((solution) => {
               const Icon = solution.icon;
 
               return (
-                <article
-                  className="pt-custom-card"
-                  key={solution.title}
-                >
-
+                <article className="pt-custom-card" key={solution.title}>
                   <div className="pt-custom-card-top">
-
                     <div className="pt-custom-card-icon">
                       <Icon size={27} strokeWidth={1.5} />
                     </div>
@@ -208,7 +184,6 @@ export default function CustomSolutionsPage() {
                     <span className="pt-custom-card-number">
                       {solution.number}
                     </span>
-
                   </div>
 
                   <h3>{solution.title}</h3>
@@ -216,17 +191,12 @@ export default function CustomSolutionsPage() {
                   <p>{solution.description}</p>
 
                   <ul className="pt-custom-features">
-
                     {solution.features.map((feature) => (
                       <li key={feature}>
-                        <CheckCircle2
-                          size={15}
-                          strokeWidth={1.7}
-                        />
+                        <CheckCircle2 size={15} strokeWidth={1.7} />
                         <span>{feature}</span>
                       </li>
                     ))}
-
                   </ul>
 
                   <a
@@ -238,109 +208,69 @@ export default function CustomSolutionsPage() {
                     Request Quotation
                     <ArrowUpRight size={17} />
                   </a>
-
                 </article>
               );
             })}
-
           </div>
-
         </div>
-
       </section>
 
       {/* ================= INDUSTRIES ================= */}
 
       <section className="pt-custom-industries">
-
         <div className="pt-custom-container pt-custom-industries-inner">
-
           <div className="pt-custom-industries-heading">
-
-            <span className="pt-custom-eyebrow">
-              BUSINESS SOLUTIONS
-            </span>
+            <span className="pt-custom-eyebrow">BUSINESS SOLUTIONS</span>
 
             <h2>
               Designed for
               <em>Every Industry.</em>
             </h2>
-
           </div>
 
           <div className="pt-custom-industries-grid">
-
             {industries.map((industry) => (
-              <div
-                className="pt-custom-industry"
-                key={industry}
-              >
-                <CheckCircle2
-                  size={17}
-                  strokeWidth={1.6}
-                />
+              <div className="pt-custom-industry" key={industry}>
+                <CheckCircle2 size={17} strokeWidth={1.6} />
                 <span>{industry}</span>
               </div>
             ))}
-
           </div>
-
         </div>
-
       </section>
 
       {/* ================= ORDER PROCESS ================= */}
 
       <section className="pt-custom-process">
-
         <div className="pt-custom-container">
-
           <div className="pt-custom-section-heading">
-
-            <span className="pt-custom-eyebrow">
-              SIMPLE & CONVENIENT
-            </span>
+            <span className="pt-custom-eyebrow">SIMPLE & CONVENIENT</span>
 
             <h2>
               How It <em>Works.</em>
             </h2>
-
           </div>
 
           <div className="pt-custom-process-grid">
-
             {process.map((step) => (
-              <article
-                className="pt-custom-process-step"
-                key={step.number}
-              >
-
-                <span className="pt-custom-step-number">
-                  {step.number}
-                </span>
+              <article className="pt-custom-process-step" key={step.number}>
+                <span className="pt-custom-step-number">{step.number}</span>
 
                 <div>
                   <h3>{step.title}</h3>
                   <p>{step.description}</p>
                 </div>
-
               </article>
             ))}
-
           </div>
-
         </div>
-
       </section>
 
       {/* ================= FINAL CTA ================= */}
 
       <section className="pt-custom-cta">
-
         <div className="pt-custom-container pt-custom-cta-inner">
-
           <div>
-
             <span className="pt-custom-eyebrow">
               LET&apos;S CREATE SOMETHING UNIQUE
             </span>
@@ -349,10 +279,7 @@ export default function CustomSolutionsPage() {
               Bring Your Brand <em>to Life.</em>
             </h2>
 
-            <p>
-              Discuss your custom tissue requirements with us.
-            </p>
-
+            <p>Discuss your custom tissue requirements with us.</p>
           </div>
 
           <a
@@ -365,11 +292,8 @@ export default function CustomSolutionsPage() {
             Discuss Your Order
             <ArrowUpRight size={17} />
           </a>
-
         </div>
-
       </section>
-
     </main>
   );
 }
