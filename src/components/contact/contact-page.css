@@ -1,0 +1,580 @@
+/* ========================================
+   PRIME TRADERS — CONTACT PAGE
+======================================== */
+
+.pt-contact-page {
+  --ct-green: #093b2d;
+  --ct-dark: #062b21;
+  --ct-gold: #b99a59;
+  --ct-gold-light: #e5c98c;
+  --ct-cream: #f8f5ee;
+  --ct-border: #ded8cb;
+  --ct-muted: #66736b;
+
+  background: var(--ct-cream);
+  overflow: hidden;
+}
+
+.pt-contact-container {
+  width: min(calc(100% - 100px), 1350px);
+  margin-inline: auto;
+}
+
+.pt-contact-eyebrow {
+  display: inline-block;
+  color: #8b6c35;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+
+.pt-contact-page h1,
+.pt-contact-page h2 {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* ========================================
+   HERO
+======================================== */
+
+.pt-contact-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: 145px 40px;
+
+  background: linear-gradient(
+    120deg,
+    #062b21,
+    #093b2d 65%,
+    #19523f
+  );
+
+  color: white;
+  text-align: center;
+}
+
+.pt-contact-hero::before,
+.pt-contact-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 450px;
+  height: 450px;
+
+  border: 1px solid rgba(229, 201, 140, 0.15);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 40px rgba(229, 201, 140, 0.025),
+    0 0 0 80px rgba(229, 201, 140, 0.025);
+
+  pointer-events: none;
+}
+
+.pt-contact-hero::before {
+  left: -250px;
+  bottom: -280px;
+}
+
+.pt-contact-hero::after {
+  right: -250px;
+  top: -280px;
+}
+
+.pt-contact-breadcrumb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  margin-bottom: 20px;
+  color: #c7d5cc;
+  font-size: 13px;
+}
+
+.pt-contact-hero .pt-contact-eyebrow {
+  color: var(--ct-gold-light);
+}
+
+.pt-contact-hero h1 {
+  margin-block: 10px 14px;
+  font-size: clamp(50px, 6vw, 84px);
+  line-height: 1;
+}
+
+.pt-contact-hero h1 em {
+  color: var(--ct-gold-light);
+  font-weight: 500;
+}
+
+.pt-contact-hero p {
+  max-width: 520px;
+  margin-inline: auto;
+  color: #d5e0d9;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   CONTACT LAYOUT
+======================================== */
+
+.pt-contact-section {
+  padding-block: 40px;
+}
+
+.pt-contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  align-items: start;
+  gap: 40px;
+}
+
+.pt-contact-info {
+  padding-block: 20px;
+  min-width: 0;
+}
+
+.pt-contact-info h2 {
+  margin-block: 10px 15px;
+  color: var(--ct-green);
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.08;
+}
+
+.pt-contact-info h2 em {
+  display: block;
+  color: #96743b;
+  font-weight: 500;
+}
+
+.pt-contact-intro {
+  margin-bottom: 24px;
+  color: var(--ct-muted);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Contact Methods */
+
+.pt-contact-method {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  margin-bottom: 12px;
+  padding: 17px;
+
+  background: #fffdf8;
+  border: 1px solid var(--ct-border);
+  border-radius: 10px;
+
+  color: var(--ct-green);
+  text-decoration: none;
+
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pt-contact-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 50px;
+  height: 50px;
+
+  background: rgba(9, 59, 45, 0.07);
+  border-radius: 9px;
+}
+
+.pt-contact-method span,
+.pt-contact-method strong,
+.pt-contact-method small {
+  display: block;
+}
+
+.pt-contact-method span {
+  color: var(--ct-muted);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.pt-contact-method strong {
+  margin-block: 4px;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.pt-contact-method small {
+  color: var(--ct-muted);
+  font-size: 11px;
+}
+
+.pt-contact-arrow {
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.pt-contact-services {
+  display: grid;
+  gap: 13px;
+  margin-top: 22px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ct-border);
+}
+
+.pt-contact-services > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ct-green);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pt-contact-services svg {
+  color: #96743b;
+  flex-shrink: 0;
+}
+
+/* ========================================
+   QUOTATION FORM
+======================================== */
+
+.pt-contact-form-card {
+  min-width: 0;
+  padding: 28px;
+
+  background: #fffdf8;
+  border: 1px solid var(--ct-border);
+  border-radius: 14px;
+
+  box-shadow: 0 8px 30px rgba(9, 59, 45, 0.04);
+}
+
+.pt-contact-form-heading {
+  margin-bottom: 23px;
+}
+
+.pt-contact-form-heading h2 {
+  margin-block: 6px;
+  color: var(--ct-green);
+  font-size: clamp(35px, 4vw, 48px);
+  line-height: 1.1;
+}
+
+.pt-contact-form-heading p {
+  color: var(--ct-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.pt-contact-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pt-contact-field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pt-contact-field label {
+  color: var(--ct-green);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.pt-contact-field input,
+.pt-contact-field select,
+.pt-contact-field textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 12px;
+
+  background: #ffffff;
+  border: 1px solid var(--ct-border);
+  border-radius: 7px;
+
+  color: var(--ct-green);
+  font-family: inherit;
+  font-size: 13px;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.pt-contact-field input::placeholder,
+.pt-contact-field textarea::placeholder {
+  color: #778079;
+}
+
+.pt-contact-field input:focus,
+.pt-contact-field select:focus,
+.pt-contact-field textarea:focus {
+  border-color: var(--ct-gold);
+  box-shadow: 0 0 0 3px rgba(185, 154, 89, 0.12);
+}
+
+.pt-contact-field textarea {
+  min-height: 105px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.pt-contact-wide {
+  grid-column: 1 / -1;
+}
+
+/* Submit Button */
+
+.pt-contact-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 16px;
+
+  background: var(--ct-green);
+  border: 1px solid var(--ct-green);
+  border-radius: 8px;
+
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+
+  transition:
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.pt-contact-submit svg {
+  flex-shrink: 0;
+}
+
+.pt-contact-submit svg:last-child {
+  color: var(--ct-gold-light);
+}
+
+.pt-contact-submit:hover {
+  background: var(--ct-dark);
+  box-shadow: 0 6px 20px rgba(9, 59, 45, 0.15);
+}
+
+.pt-contact-form-note {
+  margin-top: 10px;
+  color: var(--ct-muted);
+  font-size: 11px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.pt-contact-page a:focus-visible,
+.pt-contact-page button:focus-visible {
+  outline: 2px solid var(--ct-gold);
+  outline-offset: 3px;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes pt-contact-enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pt-contact-hero .pt-contact-container,
+.pt-contact-info,
+.pt-contact-form-card {
+  animation: pt-contact-enter 0.55s ease both;
+}
+
+.pt-contact-form-card {
+  animation-delay: 0.1s;
+}
+
+@media (hover: hover) {
+  .pt-contact-method:hover {
+    transform: translateY(-3px);
+    border-color: var(--ct-gold);
+    box-shadow: 0 8px 24px rgba(9, 59, 45, 0.07);
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+  .pt-contact-container {
+    width: calc(100% - 40px);
+  }
+
+  .pt-contact-hero {
+    padding-top: 120px;
+  }
+
+  .pt-contact-grid {
+    gap: 24px;
+    grid-template-columns: 0.8fr 1.2fr;
+  }
+
+  .pt-contact-form-card {
+    padding: 22px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 767px) {
+  .pt-contact-container {
+    width: calc(100% - 28px);
+  }
+
+  .pt-contact-hero {
+    padding-block: 100px 27px;
+  }
+
+  .pt-contact-breadcrumb {
+    margin-bottom: 15px;
+    font-size: 12px;
+  }
+
+  .pt-contact-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .pt-contact-hero h1 {
+    font-size: clamp(44px, 11vw, 60px);
+  }
+
+  .pt-contact-hero p {
+    max-width: 350px;
+    font-size: 14px;
+  }
+
+  .pt-contact-section {
+    padding-block: 22px;
+  }
+
+  .pt-contact-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pt-contact-info {
+    padding: 0;
+  }
+
+  .pt-contact-info h2 {
+    font-size: 36px;
+    margin-block: 8px 10px;
+  }
+
+  .pt-contact-intro {
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+
+  .pt-contact-method {
+    padding: 12px;
+    gap: 11px;
+    margin-bottom: 9px;
+  }
+
+  .pt-contact-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .pt-contact-method strong {
+    font-size: 15px;
+  }
+
+  .pt-contact-services {
+    margin-top: 15px;
+    padding-block: 12px;
+    gap: 10px;
+  }
+
+  .pt-contact-form-card {
+    padding: 17px;
+    border-radius: 10px;
+  }
+
+  .pt-contact-form-heading {
+    margin-bottom: 17px;
+  }
+
+  .pt-contact-form-heading h2 {
+    font-size: 36px;
+  }
+
+  .pt-contact-form {
+    gap: 13px 10px;
+  }
+
+  .pt-contact-field label {
+    font-size: 12px;
+  }
+
+  .pt-contact-field input,
+  .pt-contact-field select,
+  .pt-contact-field textarea {
+    font-size: 16px;
+    padding: 10px;
+    min-height: 45px;
+  }
+
+  .pt-contact-field textarea {
+    min-height: 100px;
+  }
+
+  .pt-contact-submit {
+    min-height: 46px;
+    font-size: 12px;
+    gap: 8px;
+  }
+}
+
+@media (max-width: 420px) {
+  .pt-contact-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-contact-page *,
+  .pt-contact-page *::before,
+  .pt-contact-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
