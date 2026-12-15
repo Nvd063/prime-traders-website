@@ -9,20 +9,24 @@ import {
   ChevronRight,
   Search,
   PackageOpen,
-  SlidersHorizontal,
   X,
 } from "lucide-react";
 
 import {
   productCatalog,
   productBrands,
+  brandCategories,
   type CatalogProduct,
   type ProductBrand,
+  type ProductCategory,
 } from "@/data/product-catalog";
 
 import "./products-page.css";
 
 type BrandFilter = "all" | ProductBrand;
+type CategoryFilter = "all" | ProductCategory;
+
+const PAGE_SIZE = 12;
 
 function ProductCard({
   product,
@@ -41,9 +45,7 @@ function ProductCard({
 
   return (
     <article className="pt-catalog-card">
-
       <div className="pt-catalog-card-media">
-
         <span className="pt-catalog-brand">
           {brandName}
         </span>
@@ -53,23 +55,19 @@ function ProductCard({
             src={product.image}
             alt={`${brandName} ${product.name}`}
             fill
-            sizes="(max-width: 767px) 50vw,
-                   (max-width: 1024px) 33vw,
-                   25vw"
+            sizes="(max-width: 767px) 50vw, (max-width: 1024px) 33vw, 25vw"
             className="pt-catalog-product-image"
             onError={() => setImageFailed(true)}
           />
         ) : (
           <div className="pt-catalog-placeholder">
-            <PackageOpen size={42} strokeWidth={1} />
+            <PackageOpen size={36} strokeWidth={1} />
             <span>Image coming soon</span>
           </div>
         )}
-
       </div>
 
       <div className="pt-catalog-card-content">
-
         <span className="pt-catalog-category">
           {product.category}
         </span>
@@ -81,10 +79,9 @@ function ProductCard({
           className="pt-catalog-inquiry"
           aria-label={`Inquire about ${brandName} ${product.name}`}
         >
-          <span>Inquire Now</span>
+          Inquire Now
           <ArrowUpRight size={17} />
         </Link>
-
       </div>
     </article>
   );
@@ -98,29 +95,34 @@ export default function ProductsPage({
   const [brand, setBrand] =
     useState<BrandFilter>(initialBrand);
 
-  const [category, setCategory] = useState("all");
-  const [search, setSearch] = useState("");
+  const [category, setCategory] =
+    useState<CategoryFilter>("all");
 
-  const categories = useMemo(() => {
-    const availableProducts = productCatalog.filter(
+  const [search, setSearch] = useState("");
+  const [visibleCount, setVisibleCount] =
+    useState(PAGE_SIZE);
+
+  const brandProducts = useMemo(() => {
+    return productCatalog.filter(
       (product) =>
         brand === "all" || product.brand === brand
     );
+  }, [brand]);
+
+  const categories = useMemo(() => {
+    if (brand !== "all") {
+      return brandCategories[brand];
+    }
 
     return Array.from(
-      new Set(
-        availableProducts.map((product) => product.category)
-      )
+      new Set(productCatalog.map((p) => p.category))
     );
   }, [brand]);
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
 
-    return productCatalog.filter((product) => {
-      const matchesBrand =
-        brand === "all" || product.brand === brand;
-
+    return brandProducts.filter((product) => {
       const matchesCategory =
         category === "all" ||
         product.category === category;
@@ -130,41 +132,62 @@ export default function ProductsPage({
           ? "Rose Petal"
           : "TUX";
 
-      const matchesSearch =
+      const searchableText =
         `${product.name} ${brandName} ${product.category}`
-          .toLowerCase()
-          .includes(query);
+          .toLowerCase();
 
       return (
-        matchesBrand &&
         matchesCategory &&
-        matchesSearch
+        searchableText.includes(query)
       );
     });
-  }, [brand, category, search]);
+  }, [brandProducts, category, search]);
+
+  const visibleProducts = filteredProducts.slice(
+    0,
+    visibleCount
+  );
 
   function changeBrand(value: BrandFilter) {
     setBrand(value);
     setCategory("all");
+    setSearch("");
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  function changeCategory(value: CategoryFilter) {
+    setCategory(value);
+    setVisibleCount(PAGE_SIZE);
   }
 
   function resetFilters() {
     setBrand("all");
     setCategory("all");
     setSearch("");
+    setVisibleCount(PAGE_SIZE);
   }
+
+  function changeSearch(value: string) {
+    setSearch(value);
+    setVisibleCount(PAGE_SIZE);
+  }
+
+  const activeBrandName =
+    brand === "rose-petal"
+      ? "Rose Petal"
+      : brand === "tux"
+        ? "TUX"
+        : "All Products";
 
   return (
     <main className="pt-catalog">
 
-      {/* ================= PAGE HERO ================= */}
+      {/* PAGE HERO */}
 
       <section className="pt-catalog-hero">
-
         <div className="pt-catalog-hero-decoration" />
 
         <div className="pt-catalog-hero-content">
-
           <nav
             className="pt-catalog-breadcrumb"
             aria-label="Breadcrumb"
@@ -186,24 +209,21 @@ export default function ProductsPage({
           <p>
             Explore our Rose Petal and TUX collections.
           </p>
-
         </div>
       </section>
 
-      {/* ================= CATALOG ================= */}
+      {/* PRODUCT CATALOG */}
 
       <section className="pt-catalog-section">
-
         <div className="pt-catalog-container">
 
-          {/* Brand Tabs */}
+          {/* BRAND SELECTION */}
 
           <div
             className="pt-catalog-tabs"
             role="group"
             aria-label="Filter by brand"
           >
-
             {productBrands.map((item) => (
               <button
                 key={item.id}
@@ -217,15 +237,66 @@ export default function ProductsPage({
                 {item.name}
               </button>
             ))}
-
           </div>
 
-          {/* Search and Filters */}
+          {/* SUBCATEGORIES */}
+
+          <div className="pt-catalog-subcategories">
+            <div
+              className="pt-catalog-category-list"
+              role="group"
+              aria-label="Product subcategories"
+            >
+              <button
+                type="button"
+                aria-pressed={category === "all"}
+                className={`pt-catalog-category-button ${
+                  category === "all" ? "is-active" : ""
+                }`}
+                onClick={() => changeCategory("all")}
+              >
+                All Products
+                <span>{brandProducts.length}</span>
+              </button>
+
+              {categories.map((item) => {
+                const count = brandProducts.filter(
+                  (product) => product.category === item
+                ).length;
+
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={category === item}
+                    className={`pt-catalog-category-button ${
+                      category === item ? "is-active" : ""
+                    }`}
+                    onClick={() => changeCategory(item)}
+                  >
+                    {item}
+                    <span>{count}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* SEARCH */}
 
           <div className="pt-catalog-toolbar">
+            <div className="pt-catalog-current">
+              <strong>{activeBrandName}</strong>
+
+              {category !== "all" && (
+                <>
+                  <ChevronRight size={14} />
+                  <span>{category}</span>
+                </>
+              )}
+            </div>
 
             <div className="pt-catalog-search">
-
               <Search size={19} strokeWidth={1.6} />
 
               <input
@@ -234,7 +305,7 @@ export default function ProductsPage({
                 aria-label="Search products"
                 value={search}
                 onChange={(event) =>
-                  setSearch(event.target.value)
+                  changeSearch(event.target.value)
                 }
               />
 
@@ -242,46 +313,18 @@ export default function ProductsPage({
                 <button
                   type="button"
                   aria-label="Clear search"
-                  onClick={() => setSearch("")}
+                  onClick={() => changeSearch("")}
                 >
                   <X size={17} />
                 </button>
               )}
-
             </div>
-
-            <div className="pt-catalog-filter">
-
-              <SlidersHorizontal
-                size={18}
-                strokeWidth={1.6}
-              />
-
-              <select
-                value={category}
-                aria-label="Filter by product category"
-                onChange={(event) =>
-                  setCategory(event.target.value)
-                }
-              >
-                <option value="all">
-                  All Categories
-                </option>
-
-                {categories.map((item) => (
-                  <option key={item} value={item}>
-                    {item}
-                  </option>
-                ))}
-              </select>
-
-            </div>
-
           </div>
 
-          <div className="pt-catalog-results">
+          {/* RESULTS */}
 
-            <span role="status">
+          <div className="pt-catalog-results">
+            <span role="status" aria-live="polite">
               {filteredProducts.length}{" "}
               {filteredProducts.length === 1
                 ? "product"
@@ -299,35 +342,52 @@ export default function ProductsPage({
                 <X size={13} />
               </button>
             )}
-
           </div>
 
-          {/* Products Grid */}
+          {/* PRODUCT GRID */}
 
           {filteredProducts.length > 0 ? (
+            <>
+              <div
+                className="pt-catalog-grid"
+                key={`${brand}-${category}`}
+              >
+                {visibleProducts.map((product) => (
+                  <ProductCard
+                    key={product.id}
+                    product={product}
+                  />
+                ))}
+              </div>
 
-            <div
-              className="pt-catalog-grid"
-              key={`${brand}-${category}`}
-            >
+              {/* LOAD MORE */}
 
-              {filteredProducts.map((product) => (
-                <ProductCard
-                  key={product.id}
-                  product={product}
-                />
-              ))}
+              {visibleCount < filteredProducts.length && (
+                <div className="pt-catalog-load-more">
+                  <span>
+                    Showing {visibleProducts.length} of{" "}
+                    {filteredProducts.length} products
+                  </span>
 
-            </div>
-
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setVisibleCount(
+                        (previous) => previous + PAGE_SIZE
+                      )
+                    }
+                  >
+                    Load More Products
+                    <ArrowUpRight size={16} />
+                  </button>
+                </div>
+              )}
+            </>
           ) : (
-
             <div className="pt-catalog-empty">
-
-              <PackageOpen size={48} strokeWidth={1.2} />
+              <PackageOpen size={44} strokeWidth={1.2} />
 
               <h2>No products found.</h2>
-
               <p>Try another search or category.</p>
 
               <button
@@ -336,21 +396,15 @@ export default function ProductsPage({
               >
                 View All Products
               </button>
-
             </div>
-
           )}
-
         </div>
-
       </section>
 
-      {/* ================= CTA ================= */}
+      {/* CUSTOM SOLUTIONS CTA */}
 
       <section className="pt-catalog-cta">
-
         <div className="pt-catalog-container pt-catalog-cta-inner">
-
           <div>
             <span className="pt-catalog-eyebrow">
               WHOLESALE & CUSTOM ORDERS
@@ -373,9 +427,7 @@ export default function ProductsPage({
             Explore Custom Solutions
             <ArrowUpRight size={18} />
           </Link>
-
         </div>
-
       </section>
 
     </main>
