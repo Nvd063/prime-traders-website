@@ -20,6 +20,14 @@ import {
 
 import { siteConfig } from "@/data/site";
 
+const quoteWhatsAppUrl =
+  "https://wa.me/923235052515?text=" +
+  encodeURIComponent(
+    "Assalam-o-Alaikum Prime Traders,\n\n" +
+      "I would like to request a quotation for your tissue products and customized packaging solutions.\n\n" +
+      "Please share further details and pricing.",
+  );
+
 const productCategories = [
   {
     name: "Rose Petal",
@@ -290,14 +298,15 @@ export default function Header() {
         </nav>
 
         {/* Desktop CTA */}
-        <Link
-          href="/contact?type=quotation"
+        <a
+          href={quoteWhatsAppUrl}
+          target="_blank"
+          rel="noopener noreferrer"
           className="prime-quote-button"
-          onClick={closeMenus}
         >
           Request a Quote
-          <ArrowUpRight size={17} strokeWidth={1.8} />
-        </Link>
+          <ArrowUpRight size={17} />
+        </a>
 
         {/* Mobile Toggle */}
         <button
@@ -430,14 +439,15 @@ export default function Header() {
                 </div>
               ))}
 
-              <Link
-                href="/contact?type=quotation"
+              <a
+                href={quoteWhatsAppUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="prime-mobile-quote"
-                onClick={closeMenus}
               >
                 Request a Quote
-                <ArrowRight size={19} />
-              </Link>
+                <ArrowUpRight size={17} />
+              </a>
 
               <p className="prime-mobile-tagline">
                 Premium Quality, Everyday Comfort.
