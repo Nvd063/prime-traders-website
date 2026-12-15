@@ -28,27 +28,39 @@ type CategoryFilter = "all" | ProductCategory;
 
 const PAGE_SIZE = 12;
 
-function ProductCard({
-  product,
-}: {
-  product: CatalogProduct;
-}) {
+function ProductCard({ product }: { product: CatalogProduct }) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  const brandName =
-    product.brand === "rose-petal" ? "Rose Petal" : "TUX";
+  const brandName = product.brand === "rose-petal" ? "Rose Petal" : "TUX";
 
-  const inquiryUrl = `/contact?${new URLSearchParams({
-    product: product.name,
-    brand: brandName,
-  }).toString()}`;
+  const whatsappNumber = "923235052515";
+
+  const message = [
+    "Assalam-o-Alaikum Prime Traders,",
+    "",
+    "I am interested in the following product:",
+    "",
+    `Brand: ${brandName}`,
+    `Product: ${product.name}`,
+    `Category: ${product.category}`,
+    "",
+    "Please share the price, availability and order details.",
+    "",
+    "Thank you!",
+  ].join("\n");
+
+  const inquiryUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
   return (
-    <article className="pt-catalog-card">
+    <a
+      href={inquiryUrl}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="pt-catalog-card"
+      aria-label={`Inquire about ${brandName} ${product.name} on WhatsApp`}
+    >
       <div className="pt-catalog-card-media">
-        <span className="pt-catalog-brand">
-          {brandName}
-        </span>
+        <span className="pt-catalog-brand">{brandName}</span>
 
         {!imageFailed ? (
           <Image
@@ -68,22 +80,16 @@ function ProductCard({
       </div>
 
       <div className="pt-catalog-card-content">
-        <span className="pt-catalog-category">
-          {product.category}
-        </span>
+        <span className="pt-catalog-category">{product.category}</span>
 
         <h2>{product.name}</h2>
 
-        <Link
-          href={inquiryUrl}
-          className="pt-catalog-inquiry"
-          aria-label={`Inquire about ${brandName} ${product.name}`}
-        >
-          Inquire Now
+        <div className="pt-catalog-inquiry">
+          <span>Inquire on WhatsApp</span>
           <ArrowUpRight size={17} />
-        </Link>
+        </div>
       </div>
-    </article>
+    </a>
   );
 }
 
@@ -92,20 +98,16 @@ export default function ProductsPage({
 }: {
   initialBrand?: BrandFilter;
 }) {
-  const [brand, setBrand] =
-    useState<BrandFilter>(initialBrand);
+  const [brand, setBrand] = useState<BrandFilter>(initialBrand);
 
-  const [category, setCategory] =
-    useState<CategoryFilter>("all");
+  const [category, setCategory] = useState<CategoryFilter>("all");
 
   const [search, setSearch] = useState("");
-  const [visibleCount, setVisibleCount] =
-    useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const brandProducts = useMemo(() => {
     return productCatalog.filter(
-      (product) =>
-        brand === "all" || product.brand === brand
+      (product) => brand === "all" || product.brand === brand,
     );
   }, [brand]);
 
@@ -114,9 +116,7 @@ export default function ProductsPage({
       return brandCategories[brand];
     }
 
-    return Array.from(
-      new Set(productCatalog.map((p) => p.category))
-    );
+    return Array.from(new Set(productCatalog.map((p) => p.category)));
   }, [brand]);
 
   const filteredProducts = useMemo(() => {
@@ -124,29 +124,18 @@ export default function ProductsPage({
 
     return brandProducts.filter((product) => {
       const matchesCategory =
-        category === "all" ||
-        product.category === category;
+        category === "all" || product.category === category;
 
-      const brandName =
-        product.brand === "rose-petal"
-          ? "Rose Petal"
-          : "TUX";
+      const brandName = product.brand === "rose-petal" ? "Rose Petal" : "TUX";
 
       const searchableText =
-        `${product.name} ${brandName} ${product.category}`
-          .toLowerCase();
+        `${product.name} ${brandName} ${product.category}`.toLowerCase();
 
-      return (
-        matchesCategory &&
-        searchableText.includes(query)
-      );
+      return matchesCategory && searchableText.includes(query);
     });
   }, [brandProducts, category, search]);
 
-  const visibleProducts = filteredProducts.slice(
-    0,
-    visibleCount
-  );
+  const visibleProducts = filteredProducts.slice(0, visibleCount);
 
   function changeBrand(value: BrandFilter) {
     setBrand(value);
@@ -181,34 +170,26 @@ export default function ProductsPage({
 
   return (
     <main className="pt-catalog">
-
       {/* PAGE HERO */}
 
       <section className="pt-catalog-hero">
         <div className="pt-catalog-hero-decoration" />
 
         <div className="pt-catalog-hero-content">
-          <nav
-            className="pt-catalog-breadcrumb"
-            aria-label="Breadcrumb"
-          >
+          <nav className="pt-catalog-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
             <ChevronRight size={13} />
             <span aria-current="page">Products</span>
           </nav>
 
-          <span className="pt-catalog-eyebrow">
-            OUR COLLECTIONS
-          </span>
+          <span className="pt-catalog-eyebrow">OUR COLLECTIONS</span>
 
           <h1>
             Everyday Essentials.
             <em> Premium Quality.</em>
           </h1>
 
-          <p>
-            Explore our Rose Petal and TUX collections.
-          </p>
+          <p>Explore our Rose Petal and TUX collections.</p>
         </div>
       </section>
 
@@ -216,7 +197,6 @@ export default function ProductsPage({
 
       <section className="pt-catalog-section">
         <div className="pt-catalog-container">
-
           {/* BRAND SELECTION */}
 
           <div
@@ -261,7 +241,7 @@ export default function ProductsPage({
 
               {categories.map((item) => {
                 const count = brandProducts.filter(
-                  (product) => product.category === item
+                  (product) => product.category === item,
                 ).length;
 
                 return (
@@ -304,9 +284,7 @@ export default function ProductsPage({
                 placeholder="Search products..."
                 aria-label="Search products"
                 value={search}
-                onChange={(event) =>
-                  changeSearch(event.target.value)
-                }
+                onChange={(event) => changeSearch(event.target.value)}
               />
 
               {search && (
@@ -326,18 +304,11 @@ export default function ProductsPage({
           <div className="pt-catalog-results">
             <span role="status" aria-live="polite">
               {filteredProducts.length}{" "}
-              {filteredProducts.length === 1
-                ? "product"
-                : "products"}
+              {filteredProducts.length === 1 ? "product" : "products"}
             </span>
 
-            {(brand !== "all" ||
-              category !== "all" ||
-              search) && (
-              <button
-                type="button"
-                onClick={resetFilters}
-              >
+            {(brand !== "all" || category !== "all" || search) && (
+              <button type="button" onClick={resetFilters}>
                 Clear Filters
                 <X size={13} />
               </button>
@@ -348,15 +319,9 @@ export default function ProductsPage({
 
           {filteredProducts.length > 0 ? (
             <>
-              <div
-                className="pt-catalog-grid"
-                key={`${brand}-${category}`}
-              >
+              <div className="pt-catalog-grid" key={`${brand}-${category}`}>
                 {visibleProducts.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                  />
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
 
@@ -372,9 +337,7 @@ export default function ProductsPage({
                   <button
                     type="button"
                     onClick={() =>
-                      setVisibleCount(
-                        (previous) => previous + PAGE_SIZE
-                      )
+                      setVisibleCount((previous) => previous + PAGE_SIZE)
                     }
                   >
                     Load More Products
@@ -390,10 +353,7 @@ export default function ProductsPage({
               <h2>No products found.</h2>
               <p>Try another search or category.</p>
 
-              <button
-                type="button"
-                onClick={resetFilters}
-              >
+              <button type="button" onClick={resetFilters}>
                 View All Products
               </button>
             </div>
@@ -415,21 +375,15 @@ export default function ProductsPage({
               <em> Customized?</em>
             </h2>
 
-            <p>
-              Tailored tissue solutions for your business.
-            </p>
+            <p>Tailored tissue solutions for your business.</p>
           </div>
 
-          <Link
-            href="/custom-solutions"
-            className="pt-catalog-cta-button"
-          >
+          <Link href="/custom-solutions" className="pt-catalog-cta-button">
             Explore Custom Solutions
             <ArrowUpRight size={18} />
           </Link>
         </div>
       </section>
-
     </main>
   );
 }

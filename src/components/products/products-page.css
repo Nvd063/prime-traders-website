@@ -1098,3 +1098,38 @@
     transition: none;
   }
 }
+
+/* WhatsApp Product Inquiry */
+
+.pt-catalog-card {
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pt-catalog-inquiry {
+  color: #128c4a;
+  font-weight: 600;
+}
+
+.pt-catalog-card:focus-visible {
+  outline: 2px solid var(--pc-gold);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .pt-catalog-card:hover .pt-catalog-inquiry {
+    color: #075e36;
+  }
+
+  .pt-catalog-card:hover .pt-catalog-inquiry svg {
+    transform: translate(3px, -3px);
+  }
+}
+
+@media (max-width: 767px) {
+  .pt-catalog-inquiry {
+    font-size: 12px;
+    gap: 5px;
+  }
+}
