@@ -1,4 +1,3 @@
-
 import type { Metadata, Viewport } from "next";
 import { Manrope, Cormorant_Garamond } from "next/font/google";
 import { Toaster } from "sonner";
@@ -6,6 +5,7 @@ import Header from "@/components/layout/Header";
 import "@/components/layout/header.css";
 import Footer from "@/components/layout/Footer";
 import "./globals.css";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -72,20 +72,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body
-        className={`${manrope.variable} ${cormorant.variable} antialiased`}
-      >
+      <body className={`${manrope.variable} ${cormorant.variable} antialiased`}>
         <Header />
 
         {children}
 
         <Footer />
 
-        <Toaster
-          position="bottom-right"
-          richColors
-          closeButton
-        />
+        <Toaster position="bottom-right" richColors closeButton />
+        <WhatsAppButton />
       </body>
     </html>
   );
