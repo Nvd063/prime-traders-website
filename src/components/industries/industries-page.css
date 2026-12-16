@@ -686,3 +686,14 @@
     transition: none !important;
   }
 }
+/* Contextual navigation */
+.pt-ip-products li a,
+.pt-ip-cta p a {
+  color: var(--ip-green);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pt-ip-products li a:hover,
+.pt-ip-cta p a:hover {
+  color: #85662f;
+}

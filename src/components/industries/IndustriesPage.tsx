@@ -24,7 +24,7 @@ const industries = [
     title: "Restaurants",
     icon: Utensils,
     description:
-      "Practical tissue and customized packaging solutions for everyday dining experiences.",
+      "Wholesale napkins, facial tissues and branded tissue boxes for restaurants and food service businesses.",
     products: [
       "Table Napkins",
       "Facial Tissues",
@@ -37,7 +37,7 @@ const industries = [
     title: "Hotels & Hospitality",
     icon: Hotel,
     description:
-      "Premium tissue products designed around guest comfort and hospitality requirements.",
+      "Bulk facial tissues, toilet rolls and custom guest room tissue boxes for hotels and hospitality businesses.",
     products: [
       "Premium Facial Tissues",
       "Toilet Rolls",
@@ -50,7 +50,7 @@ const industries = [
     title: "Cafés & Coffee Shops",
     icon: Coffee,
     description:
-      "Everyday tissue essentials and personalized packaging for your café's identity.",
+      "Table napkins, paper hand towels and branded tissue packaging for cafés and coffee shops.",
     products: [
       "Table Napkins",
       "Hand Towels",
@@ -63,7 +63,7 @@ const industries = [
     title: "Corporate Offices",
     icon: Building2,
     description:
-      "Professional tissue supply solutions for offices, meeting rooms and workplaces.",
+      "Bulk tissue boxes and washroom paper products for offices, meeting rooms and workplaces.",
     products: [
       "Facial Tissue Boxes",
       "Toilet Rolls",
@@ -76,7 +76,7 @@ const industries = [
     title: "Healthcare Facilities",
     icon: HeartPulse,
     description:
-      "Essential tissue products for hospitals, clinics and healthcare environments.",
+      "Facial tissues, paper hand towels and toilet rolls for hospitals, clinics and healthcare facilities.",
     products: [
       "Facial Tissues",
       "Hand Towels",
@@ -89,7 +89,7 @@ const industries = [
     title: "Commercial Businesses",
     icon: Store,
     description:
-      "Flexible tissue supply and bulk order solutions for commercial requirements.",
+      "Wholesale tissue products and customized packaging for retailers and commercial businesses.",
     products: [
       "Bulk Tissue Supply",
       "Kitchen Rolls",
@@ -116,7 +116,7 @@ function getInquiryUrl(industry: string) {
 
 export default function IndustriesPage() {
   return (
-    <main className="pt-industries-page">
+    <main id="main-content" className="pt-industries-page">
 
       {/* HERO */}
 
@@ -129,7 +129,7 @@ export default function IndustriesPage() {
             aria-label="Breadcrumb"
           >
             <Link href="/">Home</Link>
-            <ChevronRight size={13} />
+            <ChevronRight size={13} aria-hidden="true" />
             <span aria-current="page">Industries</span>
           </nav>
 
@@ -138,14 +138,12 @@ export default function IndustriesPage() {
           </span>
 
           <h1>
-            Different Industries.
-            <em>One Trusted Supplier.</em>
+            Wholesale Tissue Supply.
+            <em>For Every Business.</em>
           </h1>
 
           <p>
-            Quality tissue products and personalized
-            packaging solutions tailored to your
-            business requirements.
+            Bulk tissue products and custom packaging for businesses in Lahore and across Pakistan, featuring Rose Petal, TUX and other brands on inquiry.
           </p>
 
           <a
@@ -175,8 +173,8 @@ export default function IndustriesPage() {
             </span>
 
             <h2>
-              Solutions Built Around
-              <em> Your Business.</em>
+              Commercial Tissue Solutions
+              <em> for Your Business.</em>
             </h2>
 
           </div>
@@ -202,6 +200,7 @@ export default function IndustriesPage() {
                       <Icon
                         size={29}
                         strokeWidth={1.5}
+                        aria-hidden="true"
                       />
                     </div>
 
@@ -228,9 +227,10 @@ export default function IndustriesPage() {
                           <CheckCircle2
                             size={15}
                             strokeWidth={1.7}
+                            aria-hidden="true"
                           />
 
-                          <span>{product}</span>
+                          <Link href={/custom|branded/i.test(product) ? "/custom-solutions" : "/products"}>{product}</Link>
                         </li>
                       ))}
 
@@ -271,7 +271,7 @@ export default function IndustriesPage() {
             </span>
 
             <h2>
-              Your Business.
+              for Your Business.
               <em> Your Branding.</em>
             </h2>
 
@@ -302,11 +302,10 @@ export default function IndustriesPage() {
 
           <div>
 
-            <h2>Looking for a Tissue Supplier?</h2>
+            <h2>Looking for a Wholesale Tissue Supplier?</h2>
 
             <p>
-              Let&apos;s discuss the right products
-              for your business.
+              Explore our <Link href="/products">tissue catalogue</Link> and <Link href="/service-areas">nationwide service areas</Link>, or request a wholesale quotation.
             </p>
 
           </div>
