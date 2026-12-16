@@ -1,11 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Cormorant_Garamond } from "next/font/google";
+
+import {
+  Manrope,
+  Cormorant_Garamond,
+} from "next/font/google";
+
 import { Toaster } from "sonner";
+
 import Header from "@/components/layout/Header";
-import "@/components/layout/header.css";
 import Footer from "@/components/layout/Footer";
-import "./globals.css";
 import WhatsAppButton from "@/components/WhatsAppButton";
+
+import { seoConfig } from "@/data/seo";
+
+import "@/components/layout/header.css";
+import "./globals.css";
+
+/* ========================================
+   OPTIMIZED FONTS
+======================================== */
 
 const manrope = Manrope({
   variable: "--font-manrope",
@@ -21,49 +34,97 @@ const cormorant = Cormorant_Garamond({
   display: "swap",
 });
 
+/* ========================================
+   GLOBAL SEO METADATA
+======================================== */
+
 export const metadata: Metadata = {
+  metadataBase: new URL(seoConfig.siteUrl),
+
   title: {
-    default: "Prime Traders | Premium Tissue & Packaging Solutions",
+    default:
+      "Tissue Paper Supplier in Lahore, Pakistan | Prime Traders",
+
     template: "%s | Prime Traders",
   },
 
-  description:
-    "Prime Traders supplies premium tissue products, Rose Petal and TUX tissues, customized tissue boxes, branded napkins and professional packaging solutions for businesses in Pakistan.",
+  description: seoConfig.description,
 
-  keywords: [
-    "Prime Traders",
-    "Tissue Supplier Pakistan",
-    "Rose Petal Tissues",
-    "TUX Tissues",
-    "Customized Tissue Boxes",
-    "Branded Napkins",
-    "Wholesale Tissue Supplier",
-    "Paper Cups",
-    "Packaging Solutions",
+  applicationName: seoConfig.name,
+
+  authors: [
+    {
+      name: seoConfig.name,
+      url: seoConfig.siteUrl,
+    },
   ],
 
-  applicationName: "Prime Traders",
+  creator: seoConfig.name,
+
+  publisher: seoConfig.name,
+
+  category: "Wholesale Tissue Supply and Packaging",
+
+  formatDetection: {
+    email: false,
+    address: false,
+    telephone: false,
+  },
 
   robots: {
     index: true,
     follow: true,
+
+    googleBot: {
+      index: true,
+      follow: true,
+
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 
   openGraph: {
-    title: "Prime Traders | Premium Quality, Everyday Comfort",
-    description:
-      "Premium tissue products and customized packaging solutions for your business.",
-    siteName: "Prime Traders",
-    locale: "en_PK",
     type: "website",
+
+    locale: "en_PK",
+
+    siteName: seoConfig.name,
+
+    title:
+      "Wholesale Tissue Supplier & Custom Packaging | Prime Traders",
+
+    description: seoConfig.description,
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title:
+      "Prime Traders | Wholesale Tissue & Custom Packaging",
+
+    description: seoConfig.description,
   },
 };
 
+/* ========================================
+   RESPONSIVE VIEWPORT
+======================================== */
+
 export const viewport: Viewport = {
   width: "device-width",
+
   initialScale: 1,
+
   themeColor: "#093B2D",
+
+  colorScheme: "light",
 };
+
+/* ========================================
+   ROOT LAYOUT
+======================================== */
 
 export default function RootLayout({
   children,
@@ -71,15 +132,22 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
-      <body className={`${manrope.variable} ${cormorant.variable} antialiased`}>
+    <html lang="en-PK">
+      <body
+        className={`${manrope.variable} ${cormorant.variable} antialiased`}
+      >
         <Header />
 
         {children}
 
         <Footer />
 
-        <Toaster position="bottom-right" richColors closeButton />
+        <Toaster
+          position="bottom-right"
+          richColors
+          closeButton
+        />
+
         <WhatsAppButton />
       </body>
     </html>

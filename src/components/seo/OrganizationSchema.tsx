@@ -1,6 +1,6 @@
 import { seoConfig } from "@/data/seo";
-import { serializeJsonLd } from "@/lib/seo";
 
+import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
 export default function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
@@ -11,6 +11,10 @@ export default function OrganizationSchema() {
     name: seoConfig.name,
 
     url: seoConfig.siteUrl,
+    logo: {
+      "@type": "ImageObject",
+      url: absoluteUrl(seoConfig.logo),
+    },
 
     description: seoConfig.description,
 
@@ -25,9 +29,7 @@ export default function OrganizationSchema() {
 
     hasMap: seoConfig.googleMaps.url,
 
-    sameAs: [
-      seoConfig.googleMaps.url,
-    ],
+    sameAs: [seoConfig.googleMaps.url],
 
     areaServed: [
       {

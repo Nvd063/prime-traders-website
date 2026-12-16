@@ -1,5 +1,8 @@
 export const seoConfig = {
   name: "Prime Traders",
+  logo: "/images/logo/prime-traders-logo.webp",
+
+  tagline: "Premium Quality, Everyday Comfort",
 
   legalName: "Prime Traders",
 
@@ -11,8 +14,7 @@ export const seoConfig = {
 
   country: "Pakistan",
 
-  title:
-    "Wholesale Tissue Paper Supplier & Distributor in Lahore, Pakistan",
+  title: "Wholesale Tissue Paper Supplier & Distributor in Lahore, Pakistan",
 
   description:
     "Prime Traders is a wholesale tissue paper supplier and distributor in Lahore, Pakistan, specializing in Rose Petal and TUX tissues, bulk tissue supply, customized tissue boxes and branded packaging for businesses nationwide.",

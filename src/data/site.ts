@@ -1,18 +1,34 @@
+import { seoConfig } from "@/data/seo";
+
 export const siteConfig = {
-  name: "Prime Traders",
+  name: seoConfig.name,
 
-  tagline: "Premium Quality, Everyday Comfort",
+  tagline: seoConfig.tagline,
 
-  description:
-    "Premium tissue products and customized packaging solutions.",
+  description: seoConfig.description,
 
-  logo: "/images/logo/prime-traders-logo.webp",
+  logo: seoConfig.logo,
+
+  url: seoConfig.siteUrl,
 
   contact: {
-    phone: "",
-    whatsapp: "",
-    email: "",
-    address: "",
+    phone: seoConfig.contact.phone,
+
+    whatsapp: seoConfig.contact.whatsapp,
+
+    email: seoConfig.contact.email,
+
+    address: [
+      seoConfig.address.streetAddress,
+      seoConfig.address.addressLocality,
+      seoConfig.address.postalCode,
+      "Pakistan",
+    ].join(", "),
+  },
+
+  googleMaps: {
+    url: seoConfig.googleMaps.url,
+    embedUrl: seoConfig.googleMaps.embedUrl,
   },
 
   social: {
