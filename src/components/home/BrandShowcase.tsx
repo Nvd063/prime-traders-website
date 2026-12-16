@@ -1,3 +1,4 @@
+import HomePortfolioRow from "./HomePortfolioRow";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -97,6 +98,7 @@ export default function BrandShowcase() {
         </div>
 
       </div>
+      <HomePortfolioRow start={1} end={26} />
     </section>
   );
 }

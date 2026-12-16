@@ -1,3 +1,4 @@
+import HomePortfolioRow from "./HomePortfolioRow";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -107,6 +108,7 @@ export default function CustomSolutions() {
           </div>
         </div>
       </div>
+      <HomePortfolioRow start={27} end={53} />
     </section>
   );
 }
