@@ -13,9 +13,7 @@ export const siteConfig = {
 
   contact: {
     phone: seoConfig.contact.phone,
-
     whatsapp: seoConfig.contact.whatsapp,
-
     email: seoConfig.contact.email,
 
     address: [

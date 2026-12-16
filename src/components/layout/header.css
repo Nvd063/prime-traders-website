@@ -597,3 +597,18 @@
   outline: 2px solid var(--gold);
   outline-offset: 3px;
 }
+/* Eight-link desktop navigation — preserve mobile layout */
+@media (min-width: 1200px) {
+  .prime-nav-shell {
+    gap: clamp(12px, 1.3vw, 24px);
+    padding-inline: clamp(16px, 1.5vw, 24px);
+  }
+  .prime-desktop-nav {
+    gap: clamp(10px, 1.15vw, 20px);
+  }
+}
+@media (min-width: 1200px) and (max-width: 1350px) {
+  .prime-logo { width: 140px; }
+  .prime-quote-button { padding-inline: 13px; gap: 8px; }
+  .prime-nav-link { font-size: 12px; }
+}
