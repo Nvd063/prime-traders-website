@@ -1,13 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight, ChevronRight, MessageCircle } from "lucide-react";
 
-import {
-  ArrowUpRight,
-  ChevronRight,
-  MessageCircle,
-} from "lucide-react";
-
-import { clients } from "@/data/clients";
+import { clients, portfolioBrands, type Client } from "@/data/clients";
 
 import "./our-clients.css";
 
@@ -19,135 +14,112 @@ const whatsappUrl =
       "Please share further details."
   );
 
+function BrandGrid({ items }: { items: Client[] }) {
+  return (
+    <div className="pt-our-clients-grid">
+      {items.map((client) => (
+        <article key={client.logo} className="pt-our-clients-card">
+          <div className="pt-our-clients-logo">
+            <Image
+              src={client.logo}
+              alt={`${client.name} logo`}
+              fill
+              sizes="(max-width: 480px) 44vw, (max-width: 767px) 30vw, (max-width: 1100px) 23vw, 16vw"
+              className="pt-our-clients-logo-image"
+              loading="lazy"
+            />
+          </div>
+          <h3>{client.name}</h3>
+        </article>
+      ))}
+    </div>
+  );
+}
+
 export default function OurClientsPage() {
   return (
-    <main className="pt-clients-page">
-
-      {/* ================= HERO ================= */}
-
-      <section className="pt-clients-hero">
-        <div className="pt-clients-container">
-
-          <nav
-            className="pt-clients-breadcrumb"
-            aria-label="Breadcrumb"
-          >
+    <main className="pt-our-clients-page" id="main-content">
+      <section className="pt-our-clients-hero">
+        <div className="pt-our-clients-container">
+          <nav className="pt-our-clients-breadcrumb" aria-label="Breadcrumb">
             <Link href="/">Home</Link>
-            <ChevronRight size={13} />
+            <ChevronRight size={13} aria-hidden="true" />
             <span aria-current="page">Our Clients</span>
           </nav>
-
-          <span className="pt-clients-eyebrow">
-            RELATIONSHIPS BUILT ON QUALITY
-          </span>
-
           <h1>
-            Our Clients.
-            <em>Our Pride.</em>
+            Our Clients. <em>Our Pride.</em>
           </h1>
-
           <p>
-            Building lasting business relationships through
-            quality products and personalized solutions.
+            Wholesale tissue supply and custom-branded packaging for businesses
+            across Pakistan.
           </p>
-
         </div>
       </section>
-
-      {/* ================= CLIENT SHOWCASE ================= */}
 
       <section
-        className="pt-clients-showcase"
-        aria-labelledby="clients-heading"
+        className="pt-our-clients-showcase"
+        aria-labelledby="client-network-heading"
       >
-        <div className="pt-clients-container">
-
-          <div className="pt-clients-heading">
-
-            <span className="pt-clients-eyebrow">
-              OUR VALUED BUSINESS PARTNERS
-            </span>
-
-            <h2 id="clients-heading">
-              Trusted by <em>Leading Brands.</em>
+        <div className="pt-our-clients-container">
+          <div className="pt-our-clients-heading">
+            <h2 id="client-network-heading">
+              Our <em>Client Network.</em>
             </h2>
-
-            <div className="pt-clients-heading-line" />
-
+            <div className="pt-our-clients-heading-line" aria-hidden="true" />
           </div>
-
-          <div className="pt-clients-grid">
-
-            {clients.map((client, index) => (
-              <article
-                key={client.name}
-                className="pt-clients-card"
-                style={{
-                  animationDelay: `${index * 35}ms`,
-                }}
-              >
-
-                <div className="pt-clients-logo">
-
-                  <Image
-                    src={client.logo}
-                    alt={`${client.name} logo`}
-                    fill
-                    sizes="(max-width: 767px) 33vw, (max-width: 1024px) 25vw, 20vw"
-                    className="pt-clients-logo-image"
-                  />
-
-                </div>
-
-                <h3>{client.name}</h3>
-
-              </article>
-            ))}
-
-          </div>
-
+          <BrandGrid items={clients} />
         </div>
       </section>
 
-      {/* ================= PARTNERSHIP CTA ================= */}
-
-      <section className="pt-clients-cta">
-
-        <div className="pt-clients-container pt-clients-cta-inner">
-
-          <div>
-
-            <span className="pt-clients-eyebrow">
-              LET&apos;S WORK TOGETHER
-            </span>
-
-            <h2>
-              Your Business.
-              <em> Our Commitment.</em>
-            </h2>
-
-            <p>
-              Partner with Prime Traders for your tissue supply
-              and custom packaging requirements.
-            </p>
-
+      {portfolioBrands.length > 0 && (
+        <section
+          className="pt-our-clients-showcase pt-our-clients-portfolio"
+          aria-labelledby="client-portfolio-heading"
+        >
+          <div className="pt-our-clients-container">
+            <div className="pt-our-clients-heading">
+              <h2 id="client-portfolio-heading">
+                Featured <em>Packaging Brands.</em>
+              </h2>
+              <p>
+                Additional brand and packaging marks from our samples. Their
+                appearance does not necessarily indicate a direct client relationship.
+              </p>
+              <div className="pt-our-clients-heading-line" aria-hidden="true" />
+            </div>
+            <BrandGrid items={portfolioBrands} />
+            <div className="pt-our-clients-portfolio-link">
+              <Link href="/custom-solutions">
+                Explore Custom Designs
+                <ArrowUpRight size={16} aria-hidden="true" />
+              </Link>
+            </div>
           </div>
+        </section>
+      )}
 
+      <section className="pt-our-clients-cta">
+        <div className="pt-our-clients-container pt-our-clients-cta-inner">
+          <div>
+            <h2>
+              Your Business. <em>Our Commitment.</em>
+            </h2>
+            <p>
+              Let&apos;s create the right tissue and packaging solution for your brand.
+            </p>
+          </div>
           <a
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="pt-clients-button"
+            className="pt-our-clients-button"
           >
-            <MessageCircle size={19} />
+            <MessageCircle size={19} aria-hidden="true" />
             Partner With Us
-            <ArrowUpRight size={17} />
+            <ArrowUpRight size={17} aria-hidden="true" />
           </a>
-
         </div>
-
       </section>
-
     </main>
   );
 }

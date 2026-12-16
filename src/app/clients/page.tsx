@@ -1,14 +1,11 @@
 import OurClientsPage from "@/components/our-clients/OurClientsPage";
 import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
-
 import { createMetadata } from "@/lib/seo";
 
 export const metadata = createMetadata({
-  title: "Our Clients & Wholesale Tissue Supply Partnerships",
-
+  title: "Our Clients & Custom Tissue Packaging Portfolio",
   description:
-    "Explore Prime Traders' clients across restaurants, hotels, cafés, healthcare and commercial businesses receiving wholesale tissue products and customized packaging solutions in Pakistan.",
-
+    "Explore Prime Traders' client network and custom tissue packaging portfolio for restaurants, hotels, healthcare, corporate and commercial businesses in Lahore and across Pakistan.",
   path: "/clients",
 });
 
