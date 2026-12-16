@@ -450,3 +450,15 @@ export function getProductInquiryUrl(
 
   return `https://wa.me/923235052515?text=${encodeURIComponent(message)}`;
 }
+export const categoryLabels: Record<ProductCategory, string> = {
+  Home: "Home / Facial Tissues", "Facial Tissues": "Facial Tissues", Toilet: "Toilet Rolls", Kitchen: "Kitchen Rolls", "Party Essentials": "Party Essentials", "On The Go": "Pocket Tissues", Napkins: "Napkins & Hand Towels",
+};
+export const categoryDescriptions: Record<ProductCategory, string> = {
+  Home: "Facial tissue boxes and soft packs for offices, hospitality and everyday business use.",
+  "Facial Tissues": "Wholesale facial tissues for workplaces, hotels and commercial facilities.",
+  Toilet: "Bulk toilet paper rolls for commercial washrooms and hospitality businesses.",
+  Kitchen: "Kitchen paper rolls and towels for restaurants, cafés and food service businesses.",
+  "Party Essentials": "Tissue packs for catering, dining and events.",
+  "On The Go": "Pocket tissue packs for retail distribution and travel requirements.",
+  Napkins: "Paper napkins and hand towels for dining areas and commercial washrooms.",
+};

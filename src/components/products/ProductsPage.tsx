@@ -4,6 +4,8 @@ import {
   productBrands,
   brandCategories,
   getBrandName,
+  categoryDescriptions,
+  categoryLabels,
   getProductPath,
   getProductTitle,
   getProductInquiryUrl,
@@ -67,7 +69,7 @@ function ProductCard({ product }: { product: CatalogProduct }) {
         </div>
 
         <div className="pt-catalog-card-content">
-          <span className="pt-catalog-category">{product.category}</span>
+          <span className="pt-catalog-category">{categoryLabels[product.category]}</span>
 
           <h2>{product.name}</h2>
 
@@ -125,12 +127,12 @@ export default function ProductsPage({
       const matchesCategory =
         category === "all" || product.category === category;
 
-      const brandName = product.brand === "rose-petal" ? "Rose Petal" : "TUX";
+      const brandName = getBrandName(product.brand);
 
       const searchableText =
-        `${product.name} ${brandName} ${product.category}`.toLowerCase();
+        `${product.name} ${brandName} ${product.category} ${categoryLabels[product.category]} ${product.description}`.toLowerCase();
 
-      return matchesCategory && searchableText.includes(query);
+      return matchesCategory && query.split(/\s+/).every((word) => searchableText.includes(word));
     });
   }, [brandProducts, category, search]);
 
@@ -189,8 +191,7 @@ export default function ProductsPage({
           </h1>
 
           <p>
-            Explore Rose Petal and TUX tissue collections for businesses across
-            Lahore and Pakistan.
+            Explore our primary brands, Rose Petal and TUX, for wholesale tissue supply across Pakistan. Other brands are available by inquiry.
           </p>
         </div>
       </section>
@@ -256,7 +257,7 @@ export default function ProductsPage({
                     }`}
                     onClick={() => changeCategory(item)}
                   >
-                    {item}
+                    {categoryLabels[item]}
                     <span>{count}</span>
                   </button>
                 );
@@ -273,7 +274,7 @@ export default function ProductsPage({
               {category !== "all" && (
                 <>
                   <ChevronRight size={14} />
-                  <span>{category}</span>
+                  <span>{categoryLabels[category]}</span>
                 </>
               )}
             </div>
@@ -300,6 +301,10 @@ export default function ProductsPage({
               )}
             </div>
           </div>
+
+          {category !== "all" && (
+            <p className="pt-catalog-category-description">{categoryDescriptions[category]}</p>
+          )}
 
           {/* RESULTS */}
 
@@ -353,13 +358,23 @@ export default function ProductsPage({
               <PackageOpen size={44} strokeWidth={1.2} />
 
               <h2>No products found.</h2>
-              <p>Try another search or category.</p>
+              <p>Try another search or category, or contact us for additional brands.</p>
 
               <button type="button" onClick={resetFilters}>
                 View All Products
               </button>
             </div>
           )}
+        </div>
+      </section>
+
+      <section className="pt-catalog-extra" aria-labelledby="other-brands-heading">
+        <div className="pt-catalog-container pt-catalog-extra-inner">
+          <div>
+            <h2 id="other-brands-heading">Looking for another tissue brand?</h2>
+            <p>Ask about additional brands, bulk pricing and product availability.</p>
+          </div>
+          <Link href="/contact">Request a Quote <ArrowUpRight size={16} /></Link>
         </div>
       </section>
 
@@ -377,7 +392,8 @@ export default function ProductsPage({
               <em> Customized?</em>
             </h2>
 
-            <p>Tailored tissue solutions for your business.</p>
+            <p>Custom printed tissue boxes and branded packaging for businesses.</p>
+            <Link className="pt-catalog-area-link" href="/service-areas">Explore our nationwide service areas</Link>
           </div>
 
           <Link href="/custom-solutions" className="pt-catalog-cta-button">

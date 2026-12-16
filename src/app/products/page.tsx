@@ -1,36 +1,39 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 
 import ProductsPage from "@/components/products/ProductsPage";
-import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-import { createMetadata } from "@/lib/seo";
-
-/* ========================================
-   PRODUCTS SEO
-======================================== */
-
-export const metadata = createMetadata({
-  title: "Wholesale Tissue Paper Products – Rose Petal & TUX",
+export const metadata: Metadata = {
+  title: "Wholesale Tissue Products, Rolls & Napkins in Pakistan",
 
   description:
-    "Explore Rose Petal and TUX facial tissues, toilet rolls, kitchen rolls, paper napkins and commercial tissue products. Wholesale supply in Lahore and across Pakistan.",
+    "Browse wholesale facial tissues, toilet rolls, kitchen rolls and napkins from primary brands Rose Petal and TUX. Ask Prime Traders about additional brands and bulk supply.",
 
-  path: "/products",
-});
+  keywords: [
+    "Prime Traders",
+    "Rose Petal tissues",
+    "TUX tissues",
+    "Tissue paper supplier Pakistan",
+    "Wholesale tissue products",
+    "Facial tissues",
+    "Kitchen towels",
+    "Toilet rolls",
+    "Commercial tissue supplier",
+  ],
 
-/* ========================================
-   ROUTE TYPES
-======================================== */
+  openGraph: {
+    title: "Premium Tissue Products | Prime Traders",
+    description:
+      "Discover our Rose Petal and TUX tissue collections.",
+    type: "website",
+  },
+};
 
 type ProductsRouteProps = {
   searchParams: Promise<{
     brand?: string | string[];
   }>;
 };
-
-/* ========================================
-   DYNAMIC BRAND SELECTION
-======================================== */
 
 async function ProductsContent({
   searchParams,
@@ -52,43 +55,26 @@ async function ProductsContent({
   );
 }
 
-/* ========================================
-   PRODUCTS ROUTE
-======================================== */
-
 export default function ProductsRoute({
   searchParams,
 }: ProductsRouteProps) {
   return (
-    <>
-      <BreadcrumbSchema
-        items={[
-          {
-            name: "Products",
-            path: "/products",
-          },
-        ]}
-      />
-
-      <Suspense
-        fallback={
-          <div
-            role="status"
-            style={{
-              minHeight: "50vh",
-              display: "grid",
-              placeItems: "center",
-              color: "#093b2d",
-            }}
-          >
-            Loading collection...
-          </div>
-        }
-      >
-        <ProductsContent
-          searchParams={searchParams}
-        />
-      </Suspense>
-    </>
+    <Suspense
+      fallback={
+        <div
+          role="status"
+          style={{
+            minHeight: "50vh",
+            display: "grid",
+            placeItems: "center",
+            color: "#093b2d",
+          }}
+        >
+          Loading collection...
+        </div>
+      }
+    >
+      <ProductsContent searchParams={searchParams} />
+    </Suspense>
   );
 }

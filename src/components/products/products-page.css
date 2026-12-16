@@ -1199,3 +1199,12 @@
     transition: none;
   }
 }
+/* Phase 10.2 */
+.pt-catalog-category-description { color: var(--pc-muted); font-size: 14px; line-height: 1.6; margin-top: 12px; }
+.pt-catalog-extra { padding-block: 22px; border-top: 1px solid var(--pc-border); }
+.pt-catalog-extra-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--pc-green); }
+.pt-catalog-extra h2 { font-size: 20px; font-weight: 650; }
+.pt-catalog-extra p { font-size: 14px; color: var(--pc-muted); margin-top: 5px; }
+.pt-catalog-extra a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 14px; font-weight: 650; flex-shrink: 0; }
+.pt-catalog-area-link { display: inline-block; margin-top: 10px; color: var(--pc-gold-light); font-size: 13px; text-decoration: underline; }
+@media (max-width: 767px) { .pt-catalog-extra-inner { flex-direction: column; align-items: flex-start; gap: 4px; } .pt-catalog-extra h2 { font-size: 17px; } }
