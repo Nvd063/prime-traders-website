@@ -44,6 +44,7 @@ export const siteConfig = {
     { label: "Custom Solutions", href: "/custom-solutions" },
     { label: "Our Clients", href: "/clients" },
     { label: "Industries", href: "/industries" },
+    { label: "Service Areas", href: "/service-areas" },
     { label: "Contact Us", href: "/contact" },
   ],
 } as const;
