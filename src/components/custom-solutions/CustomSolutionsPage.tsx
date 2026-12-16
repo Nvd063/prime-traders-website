@@ -141,7 +141,7 @@ export default function CustomSolutionsPage() {
 
           <div className="pt-custom-hero-media">
             <Image
-              src="/images/portfolio/banner.png"
+              src="/images/portfolio/banner.webp"
               alt="Custom branded tissue boxes by Prime Traders"
               fill
               preload

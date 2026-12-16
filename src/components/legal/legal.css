@@ -1,0 +1,255 @@
+/* ========================================
+   PRIME TRADERS — LEGAL PAGES
+======================================== */
+
+.pt-legal {
+  --legal-green: #093b2d;
+  --legal-dark: #062b21;
+  --legal-gold: #b99a59;
+  --legal-cream: #f8f5ee;
+  --legal-border: #ded8cb;
+  --legal-muted: #5f6d65;
+
+  color: var(--legal-green);
+  background: var(--legal-cream);
+}
+
+.pt-legal-container {
+  width: min(calc(100% - 48px), 1100px);
+  margin-inline: auto;
+}
+
+/* HERO */
+
+.pt-legal-hero {
+  padding: 155px 0 48px;
+  background: linear-gradient(
+    120deg,
+    #062b21,
+    #174b39
+  );
+  color: #fff;
+  text-align: center;
+}
+
+.pt-legal-hero nav {
+  margin-bottom: 22px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pt-legal-hero nav a:hover {
+  color: #e5c98c;
+}
+
+.pt-legal-eyebrow {
+  display: block;
+  color: #e5c98c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.pt-legal-hero h1 {
+  margin: 12px 0;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(42px, 5vw, 72px);
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.pt-legal-hero p {
+  max-width: 650px;
+  margin-inline: auto;
+  font-size: 15px;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* DOCUMENT */
+
+.pt-legal-body {
+  padding: 35px 0 50px;
+}
+
+.pt-legal-document {
+  max-width: 1000px;
+  padding: 35px 45px;
+  background: #fffdf8;
+  border: 1px solid var(--legal-border);
+  border-radius: 14px;
+}
+
+.pt-legal-date {
+  margin-bottom: 25px;
+  color: var(--legal-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.pt-legal-document section {
+  padding-block: 22px;
+  border-top: 1px solid var(--legal-border);
+}
+
+.pt-legal-document h2 {
+  margin-bottom: 12px;
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-size: clamp(25px, 3vw, 33px);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.pt-legal-document section p,
+.pt-legal-document li {
+  color: var(--legal-muted);
+  font-size: 14px;
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+.pt-legal-document section p + p {
+  margin-top: 10px;
+}
+
+.pt-legal-document ul {
+  display: grid;
+  gap: 5px;
+  margin-block: 12px;
+  padding-left: 20px;
+  list-style: disc;
+}
+
+.pt-legal-document li::marker {
+  color: #98783c;
+}
+
+.pt-legal-document section > a:not(.pt-legal-button) {
+  display: inline-block;
+  margin-top: 12px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* CONTACT */
+
+.pt-legal-contact address {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-block: 18px;
+  font-style: normal;
+  font-size: 14px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.pt-legal-contact address a:hover {
+  text-decoration: underline;
+}
+
+.pt-legal-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 20px;
+  background: var(--legal-green);
+  color: #fff;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  transition: background 0.25s ease;
+}
+
+.pt-legal-button:hover {
+  background: var(--legal-dark);
+}
+
+.pt-legal a:focus-visible {
+  outline: 2px solid var(--legal-gold);
+  outline-offset: 4px;
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+  .pt-legal-hero {
+    padding-top: 135px;
+  }
+
+  .pt-legal-document {
+    padding: 28px 32px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+  .pt-legal-container {
+    width: calc(100% - 28px);
+  }
+
+  .pt-legal-hero {
+    padding: 105px 0 28px;
+  }
+
+  .pt-legal-hero nav {
+    font-size: 11px;
+    margin-bottom: 16px;
+  }
+
+  .pt-legal-hero h1 {
+    font-size: clamp(34px, 9vw, 46px);
+  }
+
+  .pt-legal-eyebrow {
+    font-size: 10px;
+  }
+
+  .pt-legal-hero p {
+    font-size: 13px;
+  }
+
+  .pt-legal-body {
+    padding: 18px 0 25px;
+  }
+
+  .pt-legal-document {
+    padding: 18px 16px;
+    border-radius: 10px;
+  }
+
+  .pt-legal-document section {
+    padding-block: 16px;
+  }
+
+  .pt-legal-document h2 {
+    font-size: 25px;
+    margin-bottom: 8px;
+  }
+
+  .pt-legal-document section p,
+  .pt-legal-document li {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+
+  .pt-legal-contact address {
+    font-size: 13px;
+  }
+
+  .pt-legal-date {
+    margin-bottom: 18px;
+    font-size: 11px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-legal-button {
+    transition: none;
+  }
+}

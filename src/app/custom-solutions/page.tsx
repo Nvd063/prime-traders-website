@@ -11,7 +11,7 @@ export const metadata = createMetadata({
 
   path: "/custom-solutions",
 
-  image: "/images/portfolio/banner.png",
+  image: "/images/portfolio/banner.webp",
 });
 
 export default function CustomSolutionsRoute() {
