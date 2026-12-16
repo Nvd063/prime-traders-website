@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { seoConfig } from "@/data/seo";
+import { siteConfig } from "@/data/site";
 import type { FormEvent } from "react";
 
 import {
@@ -11,12 +13,14 @@ import {
   Package,
   Building2,
   Send,
+  Mail,
+  MapPin,
 } from "lucide-react";
 
 import "./contact-page.css";
 
-const WHATSAPP_NUMBER = "923235052515";
-const PHONE_NUMBER = "0323 5052515";
+const WHATSAPP_NUMBER = seoConfig.contact.whatsapp;
+const PHONE_NUMBER = seoConfig.contact.displayPhone;
 
 const inquiryTypes = [
   "Rose Petal Products",
@@ -108,8 +112,8 @@ export default function ContactPage() {
           </h1>
 
           <p>
-            Your tissue supply and customized packaging
-            requirements start with a conversation.
+            Contact our wholesale tissue supply team in Township, Lahore
+            for bulk orders and customized packaging across Pakistan.
           </p>
 
         </div>
@@ -162,7 +166,7 @@ export default function ContactPage() {
             </a>
 
             <a
-              href="tel:+923235052515"
+              href={`tel:${seoConfig.contact.phone}`}
               className="pt-contact-method"
             >
               <div className="pt-contact-icon">
@@ -181,6 +185,16 @@ export default function ContactPage() {
               />
             </a>
 
+            <a href={`mailto:${seoConfig.contact.email}`} className="pt-contact-method">
+              <div className="pt-contact-icon"><Mail size={23} /></div>
+              <div><span>Email Us</span><strong>{seoConfig.contact.email}</strong></div>
+              <ArrowUpRight className="pt-contact-arrow" size={18} />
+            </a>
+            <a href={seoConfig.googleMaps.url} target="_blank" rel="noopener noreferrer" className="pt-contact-method">
+              <div className="pt-contact-icon"><MapPin size={23} /></div>
+              <div><span>Lahore Warehouse</span><strong>{siteConfig.contact.address}</strong><small>Get directions</small></div>
+              <ArrowUpRight className="pt-contact-arrow" size={18} />
+            </a>
             <div className="pt-contact-services">
 
               <div>
@@ -397,6 +411,14 @@ export default function ContactPage() {
         </div>
       </section>
 
+      <section className="pt-contact-map-section">
+        <div className="pt-contact-container">
+          <h2>Our Lahore Warehouse</h2>
+          <p>Wholesale tissue supply from Township, Lahore. <Link href="/service-areas">Explore our nationwide service areas.</Link></p>
+          <iframe title="Prime Traders warehouse location on Google Maps" src={seoConfig.googleMaps.embedUrl} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+          <a href={seoConfig.googleMaps.url} target="_blank" rel="noopener noreferrer">Open in Google Maps <ArrowUpRight size={15} /></a>
+        </div>
+      </section>
     </main>
   );
 }

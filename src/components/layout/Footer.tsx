@@ -13,6 +13,7 @@ const quickLinks = [
   { label: "Our Clients", href: "/clients" },
   { label: "Industries", href: "/industries" },
   { label: "Contact Us", href: "/contact" },
+  { label: "Service Areas", href: "/service-areas" },
 ];
 
 const productLinks = [
@@ -24,10 +25,6 @@ const productLinks = [
   {
     label: "TUX Collection",
     href: "/products?brand=tux",
-  },
-  {
-    label: "Other Brands",
-    href: "/products?brand=other-brands",
   },
   {
     label: "Custom Solutions",
@@ -127,9 +124,10 @@ export default function Footer() {
               <ArrowRight size={16} />
             </Link>
 
+            <p><a href={`tel:${siteConfig.contact.phone}`}>0323 5052515</a></p>
             <div className="pt-footer-location">
               <MapPin size={16} />
-              <span>Pakistan</span>
+              <a href={siteConfig.googleMaps.url} target="_blank" rel="noopener noreferrer">Township, Lahore, Pakistan</a>
             </div>
           </div>
         </div>

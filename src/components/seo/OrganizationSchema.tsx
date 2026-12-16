@@ -9,6 +9,8 @@ export default function OrganizationSchema() {
     "@id": `${seoConfig.siteUrl}/#organization`,
 
     name: seoConfig.name,
+    legalName: seoConfig.legalName,
+    image: absoluteUrl(seoConfig.logo),
 
     url: seoConfig.siteUrl,
     logo: {
@@ -57,10 +59,7 @@ export default function OrganizationSchema() {
       availableLanguage: ["English", "Urdu"],
     },
 
-    brand: seoConfig.brands.map((brand) => ({
-      "@type": "Brand",
-      name: brand,
-    })),
+    knowsAbout: [...seoConfig.brands, ...seoConfig.services],
 
     hasOfferCatalog: {
       "@type": "OfferCatalog",

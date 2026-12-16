@@ -60,6 +60,10 @@ export const seoConfig = {
     "Bulk Tissue Supply",
     "Commercial Tissue Supply",
     "Personalized Tissue Packaging",
+    "Facial Tissue Supply",
+    "Toilet Roll Supply",
+    "Kitchen Paper Roll Supply",
+    "Paper Napkin and Hand Towel Supply",
   ],
 
   industries: [

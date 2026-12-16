@@ -578,3 +578,12 @@
     transition: none !important;
   }
 }
+/* Warehouse and map */
+.pt-contact-method > div:nth-child(2) { min-width: 0; overflow-wrap: anywhere; }
+.pt-contact-map-section { padding-block: 0 36px; color: #093b2d; }
+.pt-contact-map-section h2 { font-size: clamp(32px,4vw,48px); }
+.pt-contact-map-section p { font-size: 14px; line-height: 1.7; margin-block: 8px 16px; }
+.pt-contact-map-section iframe { display:block; width:100%; height:320px; border:1px solid #ded8cb; border-radius:12px; }
+.pt-contact-map-section a { text-decoration: underline; }
+.pt-contact-map-section iframe + a { display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-size:14px; }
+@media(max-width:767px) { .pt-contact-map-section iframe { height:240px; } .pt-contact-map-section { padding-bottom:24px; } }
