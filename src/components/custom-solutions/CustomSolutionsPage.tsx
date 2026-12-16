@@ -102,7 +102,7 @@ const process = [
 
 export default function CustomSolutionsPage() {
   return (
-    <main className="pt-custom">
+    <main id="main-content" className="pt-custom">
       {/* ================= HERO ================= */}
 
       <section className="pt-custom-hero">
@@ -119,13 +119,13 @@ export default function CustomSolutionsPage() {
             <span className="pt-custom-eyebrow">DESIGNED FOR YOUR BRAND</span>
 
             <h1>
-              Your Brand.
-              <em>Your Identity.</em>
+              Custom Tissue Boxes.
+              <em>Your Brand.</em>
             </h1>
 
             <p>
-              Personalized tissue packaging and wholesale solutions designed
-              around your business.
+              Custom printed tissue boxes and branded tissue products for
+              businesses in Lahore and across Pakistan.
             </p>
 
             <a
@@ -141,10 +141,10 @@ export default function CustomSolutionsPage() {
 
           <div className="pt-custom-hero-media">
             <Image
-              src="/images/custom-packaging.webp"
-              alt="Customized branded tissue packaging by Prime Traders"
+              src="/images/portfolio/banner.png"
+              alt="Custom branded tissue boxes by Prime Traders"
               fill
-              priority
+              preload
               sizes="(max-width: 767px) 100vw, 50vw"
               className="pt-custom-hero-image"
             />
@@ -279,7 +279,11 @@ export default function CustomSolutionsPage() {
               Bring Your Brand <em>to Life.</em>
             </h2>
 
-            <p>Discuss your custom tissue requirements with us.</p>
+            <p>
+              Discuss your custom tissue requirements with us. Explore our{" "}
+              <Link href="/products">wholesale products</Link> and{" "}
+              <Link href="/service-areas">service areas</Link>.
+            </p>
           </div>
 
           <a

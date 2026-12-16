@@ -740,3 +740,4 @@
     transition: none !important;
   }
 }
+.pt-custom-cta p a { color:#e5c98c; text-decoration:underline; }
