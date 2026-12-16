@@ -1,26 +1,30 @@
-import type { Metadata } from "next";
-
 import ContactPage from "@/components/contact/ContactPage";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-export const metadata: Metadata = {
-  title: "Contact Us & Request a Quote | Prime Traders",
+import { createMetadata } from "@/lib/seo";
+
+export const metadata = createMetadata({
+  title: "Contact Wholesale Tissue Supplier in Township, Lahore",
 
   description:
-    "Contact Prime Traders for Rose Petal and TUX tissue products, wholesale tissue supply, customized tissue boxes and business packaging solutions in Pakistan.",
+    "Contact Prime Traders in Township, Lahore for wholesale Rose Petal and TUX tissues, customized tissue boxes, bulk orders and business packaging solutions across Pakistan.",
 
-  openGraph: {
-    title: "Contact Prime Traders",
-    description:
-      "Request a quotation for tissue products, bulk orders and customized packaging.",
-    type: "website",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  path: "/contact",
+});
 
 export default function ContactRoute() {
-  return <ContactPage />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          {
+            name: "Contact Us",
+            path: "/contact",
+          },
+        ]}
+      />
+
+      <ContactPage />
+    </>
+  );
 }

@@ -1,37 +1,30 @@
-import type { Metadata } from "next";
-
 import IndustriesPage from "@/components/industries/IndustriesPage";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-export const metadata: Metadata = {
-  title: "Industries We Serve | Prime Traders",
+import { createMetadata } from "@/lib/seo";
+
+export const metadata = createMetadata({
+  title: "Commercial Tissue Supplier for Restaurants, Hotels & Businesses",
 
   description:
-    "Prime Traders supplies tissue products and customized tissue packaging for restaurants, hotels, cafés, corporate offices, healthcare facilities and commercial businesses in Pakistan.",
+    "Wholesale tissue paper, branded napkins and customized tissue packaging for restaurants, hotels, cafés, hospitals, corporate offices and commercial businesses across Lahore and Pakistan.",
 
-  keywords: [
-    "Restaurant tissue supplier Pakistan",
-    "Hotel tissue supplier",
-    "Commercial tissue supplier",
-    "Corporate tissue supplier",
-    "Wholesale tissue paper Pakistan",
-    "Customized tissue boxes",
-    "Restaurant napkins supplier",
-    "Prime Traders",
-  ],
-
-  openGraph: {
-    title: "Industries We Serve | Prime Traders",
-    description:
-      "Professional tissue supply and customized packaging solutions for your business.",
-    type: "website",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  path: "/industries",
+});
 
 export default function IndustriesRoute() {
-  return <IndustriesPage />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          {
+            name: "Industries",
+            path: "/industries",
+          },
+        ]}
+      />
+
+      <IndustriesPage />
+    </>
+  );
 }

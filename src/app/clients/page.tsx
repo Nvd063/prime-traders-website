@@ -1,26 +1,30 @@
-import type { Metadata } from "next";
-
 import OurClientsPage from "@/components/our-clients/OurClientsPage";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-export const metadata: Metadata = {
-  title: "Our Clients & Business Partnerships | Prime Traders",
+import { createMetadata } from "@/lib/seo";
+
+export const metadata = createMetadata({
+  title: "Our Clients & Wholesale Tissue Supply Partnerships",
 
   description:
-    "Discover Prime Traders' valued clients across restaurants, cafés, healthcare and commercial businesses.",
+    "Explore Prime Traders' clients across restaurants, hotels, cafés, healthcare and commercial businesses receiving wholesale tissue products and customized packaging solutions in Pakistan.",
 
-  openGraph: {
-    title: "Our Clients | Prime Traders",
-    description:
-      "Building lasting business relationships through quality tissue products and customized packaging.",
-    type: "website",
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  path: "/clients",
+});
 
 export default function OurClientsRoute() {
-  return <OurClientsPage />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          {
+            name: "Our Clients",
+            path: "/clients",
+          },
+        ]}
+      />
+
+      <OurClientsPage />
+    </>
+  );
 }

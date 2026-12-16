@@ -1,44 +1,32 @@
-import type { Metadata } from "next";
-
 import CustomSolutionsPage from "@/components/custom-solutions/CustomSolutionsPage";
+import BreadcrumbSchema from "@/components/seo/BreadcrumbSchema";
 
-export const metadata: Metadata = {
-  title: "Custom Tissue Packaging & Branded Tissue Boxes | Prime Traders",
+import { createMetadata } from "@/lib/seo";
+
+export const metadata = createMetadata({
+  title: "Customized Tissue Boxes & Custom Printing in Lahore",
 
   description:
-    "Prime Traders provides customized tissue boxes, branded tissue packaging and wholesale tissue supply solutions for restaurants, hotels, corporate offices and businesses across Pakistan.",
+    "Prime Traders provides custom printed tissue boxes, logo-branded tissues, personalized napkins and customized tissue packaging for restaurants, hotels and businesses across Pakistan.",
 
-  keywords: [
-    "Custom tissue boxes Pakistan",
-    "Branded tissue boxes",
-    "Customized tissue packaging",
-    "Custom printed tissue boxes",
-    "Restaurant tissue supplier",
-    "Hotel tissue supplier",
-    "Wholesale tissue paper Pakistan",
-    "Corporate branded tissues",
-    "Prime Traders",
-  ],
+  path: "/custom-solutions",
 
-  openGraph: {
-    title: "Custom Tissue Solutions | Prime Traders",
-    description:
-      "Personalized tissue packaging and wholesale supply solutions designed around your business.",
-    type: "website",
-    images: [
-      {
-        url: "/images/custom-packaging.webp",
-        alt: "Prime Traders custom tissue packaging",
-      },
-    ],
-  },
-
-  robots: {
-    index: true,
-    follow: true,
-  },
-};
+  image: "/images/custom-packaging.webp",
+});
 
 export default function CustomSolutionsRoute() {
-  return <CustomSolutionsPage />;
+  return (
+    <>
+      <BreadcrumbSchema
+        items={[
+          {
+            name: "Custom Solutions",
+            path: "/custom-solutions",
+          },
+        ]}
+      />
+
+      <CustomSolutionsPage />
+    </>
+  );
 }
