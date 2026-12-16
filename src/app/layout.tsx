@@ -1,9 +1,6 @@
 import type { Metadata, Viewport } from "next";
 
-import {
-  Manrope,
-  Cormorant_Garamond,
-} from "next/font/google";
+import { Manrope, Cormorant_Garamond } from "next/font/google";
 
 import { Toaster } from "sonner";
 
@@ -41,15 +38,15 @@ const cormorant = Cormorant_Garamond({
 export const metadata: Metadata = {
   metadataBase: new URL(seoConfig.siteUrl),
 
+  
   title: {
-    default:
-      "Tissue Paper Supplier in Lahore, Pakistan | Prime Traders",
+    default: "Tissue Paper Supplier in Lahore, Pakistan | Prime Traders",
 
     template: "%s | Prime Traders",
   },
 
   description: seoConfig.description,
-
+  
   applicationName: seoConfig.name,
 
   authors: [
@@ -62,7 +59,8 @@ export const metadata: Metadata = {
   creator: seoConfig.name,
 
   publisher: seoConfig.name,
-
+  manifest: "/manifest.webmanifest",
+  
   category: "Wholesale Tissue Supply and Packaging",
 
   formatDetection: {
@@ -92,8 +90,7 @@ export const metadata: Metadata = {
 
     siteName: seoConfig.name,
 
-    title:
-      "Wholesale Tissue Supplier & Custom Packaging | Prime Traders",
+    title: "Wholesale Tissue Supplier & Custom Packaging | Prime Traders",
 
     description: seoConfig.description,
   },
@@ -101,8 +98,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
 
-    title:
-      "Prime Traders | Wholesale Tissue & Custom Packaging",
+    title: "Prime Traders | Wholesale Tissue & Custom Packaging",
 
     description: seoConfig.description,
   },
@@ -133,20 +129,14 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en-PK">
-      <body
-        className={`${manrope.variable} ${cormorant.variable} antialiased`}
-      >
+      <body className={`${manrope.variable} ${cormorant.variable} antialiased`}>
         <Header />
 
         {children}
 
         <Footer />
 
-        <Toaster
-          position="bottom-right"
-          richColors
-          closeButton
-        />
+        <Toaster position="bottom-right" richColors closeButton />
 
         <WhatsAppButton />
       </body>
