@@ -18,7 +18,7 @@ const solutions = [
   },
   {
     icon: PackageCheck,
-    title: "Tailored Packaging",
+    title: "Printed Packaging",
   },
   {
     icon: Layers3,
@@ -64,13 +64,12 @@ export default function CustomSolutions() {
           </span>
 
           <h2 id="custom-heading">
-            Your Brand.
-            <em>Our Craftsmanship.</em>
+            Custom Tissue Boxes.
+            <em>Your Brand.</em>
           </h2>
 
           <p className="pt-custom-description">
-            Premium tissue products and customized packaging, tailored to your
-            brand.
+            Custom printed tissue boxes and branded packaging for restaurants, hotels and businesses.
           </p>
 
           <div className="pt-custom-features">
@@ -94,7 +93,7 @@ export default function CustomSolutions() {
 
           <div className="pt-custom-actions">
             <Link href="/custom-solutions" className="pt-custom-primary">
-              Explore Custom Solutions
+              Explore Custom Packaging
               <ArrowUpRight size={17} />
             </Link>
 

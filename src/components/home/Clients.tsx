@@ -31,7 +31,7 @@ function LogoRow({
               >
                 <Image
                   src={client.logo}
-                  alt={copy === 0 ? client.name : ""}
+                  alt={copy === 0 ? `${client.name} logo` : ""}
                   width={400}
                   height={200}
                   sizes="(max-width: 767px) 135px, 200px"

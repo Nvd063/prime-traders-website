@@ -7,18 +7,18 @@ import "./brand-showcase.css";
 const brands = [
   {
     name: "Rose Petal",
-    category: "THE EVERYDAY COLLECTION",
+    category: "WHOLESALE COLLECTION",
     description:
-      "Premium tissue products designed for everyday comfort.",
+      "Facial tissues, paper rolls and everyday essentials.",
     image: "/images/brands/rose-petal.webp",
     href: "/products?brand=rose-petal",
     theme: "rose",
   },
   {
     name: "TUX",
-    category: "THE SIGNATURE COLLECTION",
+    category: "WHOLESALE COLLECTION",
     description:
-      "Refined tissue solutions for homes and businesses.",
+      "Tissues and paper products for commercial use.",
     image: "/images/brands/tux.webp",
     href: "/products?brand=tux",
     theme: "tux",
@@ -41,13 +41,12 @@ export default function BrandShowcase() {
           </span>
 
           <h2 id="brands-heading">
-            Exceptional Brands.
-            <em> Exceptional Quality.</em>
+            Rose Petal & TUX.
+            <em> Wholesale Collections.</em>
           </h2>
 
           <p>
-            Discover our carefully selected tissue collections
-            for everyday and professional needs.
+            Explore tissue products for bulk orders and business supply.
           </p>
         </div>
 
@@ -79,7 +78,7 @@ export default function BrandShowcase() {
                 <p>{brand.description}</p>
 
                 <div className="pt-brand-action">
-                  <span>Explore Collection</span>
+                  <span>View Products</span>
 
                   <span className="pt-brand-arrow">
                     <ArrowUpRight size={19} />

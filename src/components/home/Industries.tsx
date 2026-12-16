@@ -54,12 +54,12 @@ export default function Industries() {
           </span>
 
           <h2 id="industries-heading">
-            Every Business.
-            <em> Every Need.</em>
+            Commercial Tissue Supply.
+            <em> For Every Industry.</em>
           </h2>
 
           <p>
-            Premium tissue solutions for your industry.
+            Bulk tissue products for hospitality, healthcare, offices and retail businesses.
           </p>
         </div>
 

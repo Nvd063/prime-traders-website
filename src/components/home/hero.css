@@ -414,3 +414,4 @@
     );
   }
 }
+@media (max-width:767px) { .pt-hero h1 { font-size:clamp(30px, 8vw, 44px); } }

@@ -29,26 +29,24 @@ export default function Hero() {
       <div className="pt-hero-container">
         <motion.div
           className="pt-hero-content"
-          initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+          initial={reduceMotion ? false : { opacity: 1, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 0.8 }}
         >
           <div className="pt-hero-label">
             <span />
-            PREMIUM TISSUE & PACKAGING SOLUTIONS
+            LAHORE · NATIONWIDE SUPPLY
           </div>
 
           <h1 id="hero-heading">
-            Premium Quality,
-            <em>Everyday Comfort.</em>
+            Wholesale Tissue
+            <em>Supply in Pakistan.</em>
           </h1>
 
           <div className="pt-hero-divider" />
 
           <p className="pt-hero-description">
-            Discover premium tissue products from Rose Petal,
-            TUX and customized packaging solutions tailored
-            to your business.
+            Rose Petal and TUX tissues, bulk supply and custom packaging for businesses across Pakistan.
           </p>
 
           <div className="pt-hero-actions">

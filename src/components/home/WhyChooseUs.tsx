@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import {
   ShieldCheck,
   Fingerprint,
@@ -11,22 +13,22 @@ const features = [
   {
     icon: ShieldCheck,
     title: "Premium Quality",
-    description: "Quality in every detail.",
+    description: "Rose Petal and TUX tissues.",
   },
   {
     icon: Fingerprint,
     title: "Custom Branding",
-    description: "Designed for your brand.",
+    description: "Custom printed tissue boxes.",
   },
   {
     icon: PackageCheck,
     title: "Bulk Supply",
-    description: "Solutions at every scale.",
+    description: "Wholesale business orders.",
   },
   {
     icon: Handshake,
     title: "Reliable Service",
-    description: "Your business, our priority.",
+    description: "Supply across Pakistan.",
   },
 ];
 
@@ -49,7 +51,7 @@ export default function WhyChooseUs() {
           </h2>
 
           <p>
-            Your partner in quality and everyday essentials.
+            Based in Lahore, supplying businesses nationwide.
           </p>
         </div>
 
@@ -69,6 +71,10 @@ export default function WhyChooseUs() {
             </div>
           ))}
         </div>
+        <nav className="pt-why-links" aria-label="Wholesale supply information">
+          <Link href="/service-areas">View Service Areas</Link>
+          <Link href="/contact?type=quotation">Request a Wholesale Quote</Link>
+        </nav>
       </div>
     </section>
   );
