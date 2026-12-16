@@ -777,3 +777,63 @@
     margin-inline: auto;
   }
 }
+/* Desktop banner */
+.pt-custom-hero-image {
+  object-fit: contain;
+  padding: 0;
+}
+
+/* Mobile hero with subtle background image */
+@media (max-width: 767px) {
+  .pt-custom-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: 100px 35px;
+  }
+
+  .pt-custom-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .pt-custom-hero-media {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    opacity: 0.18;
+    z-index: -1;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    animation: none;
+    pointer-events: none;
+  }
+
+  .pt-custom-hero-image {
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+  }
+
+  .pt-custom-hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+  }
+
+  .pt-custom-hero h1 {
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1.08;
+  }
+
+  .pt-custom-hero-content > p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-inline: auto;
+    color: #f1f5f2;
+  }
+}
