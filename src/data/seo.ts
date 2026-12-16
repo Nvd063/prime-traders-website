@@ -2,6 +2,8 @@ export const seoConfig = {
   name: "Prime Traders",
   logo: "/images/logo/prime-traders-logo.webp",
 
+  socialImage: "/images/social/prime-traders-social.png",
+
   tagline: "Premium Quality, Everyday Comfort",
 
   legalName: "Prime Traders",
