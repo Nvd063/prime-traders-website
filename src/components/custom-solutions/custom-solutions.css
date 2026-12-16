@@ -741,3 +741,39 @@
   }
 }
 .pt-custom-cta p a { color:#e5c98c; text-decoration:underline; }
+/* Desktop banner */
+.pt-custom-hero-image {
+  object-fit: contain;
+  padding: 0;
+}
+
+/* Minimal mobile hero */
+@media (max-width: 767px) {
+  .pt-custom-hero-media {
+    display: none;
+  }
+
+  .pt-custom-hero {
+    padding-block: 100px 32px;
+  }
+
+  .pt-custom-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .pt-custom-hero-content {
+    text-align: center;
+  }
+
+  .pt-custom-hero h1 {
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1.08;
+  }
+
+  .pt-custom-hero-content > p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-inline: auto;
+  }
+}
