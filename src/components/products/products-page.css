@@ -1133,3 +1133,69 @@
     gap: 5px;
   }
 }
+
+/* ========================================
+   SEO PRODUCT DETAIL LINKS
+======================================== */
+
+.pt-catalog-card {
+  cursor: default;
+}
+
+.pt-catalog-card-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pt-catalog-details-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+
+  min-height: 42px;
+  padding: 10px 15px;
+
+  border-top: 1px solid var(--pc-border);
+
+  color: var(--pc-green);
+  background: #f8f5ee;
+
+  font-size: 12px;
+  font-weight: 650;
+
+  transition:
+    background 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (hover: hover) {
+  .pt-catalog-details-link:hover {
+    background: var(--pc-green);
+    color: #fff;
+  }
+}
+
+@media (max-width: 767px) {
+  .pt-catalog-details-link {
+    min-height: 44px;
+    padding: 9px 10px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .pt-catalog-details-link svg {
+    flex-shrink: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pt-catalog-details-link {
+    transition: none;
+  }
+}

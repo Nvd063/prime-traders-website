@@ -1,4 +1,16 @@
 "use client";
+import {
+  productCatalog,
+  productBrands,
+  brandCategories,
+  getBrandName,
+  getProductPath,
+  getProductTitle,
+  getProductInquiryUrl,
+  type CatalogProduct,
+  type ProductBrand,
+  type ProductCategory,
+} from "@/data/product-catalog";
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
@@ -12,15 +24,6 @@ import {
   X,
 } from "lucide-react";
 
-import {
-  productCatalog,
-  productBrands,
-  brandCategories,
-  type CatalogProduct,
-  type ProductBrand,
-  type ProductCategory,
-} from "@/data/product-catalog";
-
 import "./products-page.css";
 
 type BrandFilter = "all" | ProductBrand;
@@ -31,65 +34,60 @@ const PAGE_SIZE = 12;
 function ProductCard({ product }: { product: CatalogProduct }) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  const brandName = product.brand === "rose-petal" ? "Rose Petal" : "TUX";
-
-  const whatsappNumber = "923235052515";
-
-  const message = [
-    "Assalam-o-Alaikum Prime Traders,",
-    "",
-    "I am interested in the following product:",
-    "",
-    `Brand: ${brandName}`,
-    `Product: ${product.name}`,
-    `Category: ${product.category}`,
-    "",
-    "Please share the price, availability and order details.",
-    "",
-    "Thank you!",
-  ].join("\n");
-
-  const inquiryUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const brandName = getBrandName(product.brand);
 
   return (
-    <a
-      href={inquiryUrl}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="pt-catalog-card"
-      aria-label={`Inquire about ${brandName} ${product.name} on WhatsApp`}
-    >
-      <div className="pt-catalog-card-media">
-        <span className="pt-catalog-brand">{brandName}</span>
+    <article className="pt-catalog-card">
+      <a
+        href={getProductInquiryUrl(product)}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="pt-catalog-card-main"
+        aria-label={`Inquire about ${getProductTitle(product)} on WhatsApp`}
+      >
+        <div className="pt-catalog-card-media">
+          <span className="pt-catalog-brand">{brandName}</span>
 
-        {!imageFailed ? (
-          <Image
-            src={product.image}
-            alt={`${brandName} ${product.name}`}
-            fill
-            sizes="(max-width: 767px) 50vw, (max-width: 1024px) 33vw, 25vw"
-            className="pt-catalog-product-image"
-            onError={() => setImageFailed(true)}
-          />
-        ) : (
-          <div className="pt-catalog-placeholder">
-            <PackageOpen size={36} strokeWidth={1} />
-            <span>Image coming soon</span>
-          </div>
-        )}
-      </div>
+          {!imageFailed ? (
+            <Image
+              src={product.image}
+              alt={getProductTitle(product)}
+              fill
+              sizes="(max-width: 767px) 50vw, (max-width: 1024px) 33vw, 25vw"
+              className="pt-catalog-product-image"
+              onError={() => setImageFailed(true)}
+            />
+          ) : (
+            <div className="pt-catalog-placeholder">
+              <PackageOpen size={36} strokeWidth={1} />
 
-      <div className="pt-catalog-card-content">
-        <span className="pt-catalog-category">{product.category}</span>
-
-        <h2>{product.name}</h2>
-
-        <div className="pt-catalog-inquiry">
-          <span>Inquire on WhatsApp</span>
-          <ArrowUpRight size={17} />
+              <span>Image coming soon</span>
+            </div>
+          )}
         </div>
-      </div>
-    </a>
+
+        <div className="pt-catalog-card-content">
+          <span className="pt-catalog-category">{product.category}</span>
+
+          <h2>{product.name}</h2>
+
+          <div className="pt-catalog-inquiry">
+            <span>Inquire on WhatsApp</span>
+
+            <ArrowUpRight size={17} />
+          </div>
+        </div>
+      </a>
+
+      <Link
+        href={getProductPath(product)}
+        className="pt-catalog-details-link"
+        aria-label={`View details of ${getProductTitle(product)}`}
+      >
+        View Product Details
+        <ChevronRight size={15} />
+      </Link>
+    </article>
   );
 }
 
@@ -186,11 +184,14 @@ export default function ProductsPage({
           <span className="pt-catalog-eyebrow">OUR COLLECTIONS</span>
 
           <h1>
-            Everyday Essentials.
+            Wholesale Tissue Products.
             <em> Premium Quality.</em>
           </h1>
 
-          <p>Explore our Rose Petal and TUX collections.</p>
+          <p>
+            Explore Rose Petal and TUX tissue collections for businesses across
+            Lahore and Pakistan.
+          </p>
         </div>
       </section>
 
