@@ -38,7 +38,7 @@ export default function CustomSolutions() {
         <div className="pt-custom-visual">
           <div className="pt-custom-image-wrap">
             <Image
-              src="/images/custom-solutions/custom-packaging.webp"
+              src="/images/custom-solutions/banner.webp"
               alt="Customized tissue boxes and branded packaging solutions"
               fill
               quality={90}
