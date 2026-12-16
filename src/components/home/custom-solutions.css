@@ -472,3 +472,67 @@
     font-size: 13px;
   }
 }
+/* ========================================
+   CUSTOM SOLUTIONS — IMAGE ALIGNMENT
+======================================== */
+
+.pt-custom-visual {
+  align-self: center;
+  min-width: 0;
+}
+
+.pt-custom-image-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: transparent;
+  border-radius: 4px 45px 4px 4px;
+}
+
+.pt-custom-image {
+  object-fit: cover;
+  object-position: center;
+  padding: 0;
+}
+
+.pt-custom-frame {
+  border-radius: 4px 45px 4px 4px;
+}
+
+.pt-custom-stamp {
+  bottom: 0;
+  right: 0;
+  padding: 15px 22px;
+}
+
+.pt-custom-stamp strong {
+  font-size: 26px;
+}
+
+/* Mobile alignment */
+
+@media (max-width: 767px) {
+  .pt-custom-visual {
+    width: 100%;
+    padding: 0 8px 8px 0;
+  }
+
+  .pt-custom-image-wrap {
+    aspect-ratio: 16 / 9;
+    border-radius: 4px 25px 4px 4px;
+  }
+
+  .pt-custom-image {
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .pt-custom-frame {
+    inset: 8px 0 0 8px;
+    border-radius: 4px 25px 4px 4px;
+  }
+
+  .pt-custom-stamp {
+    display: none;
+  }
+}
