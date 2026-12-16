@@ -837,3 +837,21 @@
     color: #f1f5f2;
   }
 }
+
+/* Perfect desktop banner alignment */
+@media (min-width: 768px) {
+  .pt-custom-hero-media {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 14px;
+    background: transparent;
+    border: none;
+  }
+
+  .pt-custom-hero-image {
+    object-fit: cover;
+    object-position: center;
+    padding: 0;
+  }
+}
