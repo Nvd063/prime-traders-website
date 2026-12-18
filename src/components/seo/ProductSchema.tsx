@@ -1,60 +1,33 @@
 import {
+  categoryLabels,
   getBrandName,
   getProductPath,
   getProductTitle,
   type CatalogProduct,
 } from "@/data/product-catalog";
+import { absoluteUrl, serializeJsonLd } from "@/lib/seo";
 
-import {
-  absoluteUrl,
-  serializeJsonLd,
-} from "@/lib/seo";
-
-type ProductSchemaProps = {
-  product: CatalogProduct;
-};
-
-export default function ProductSchema({
-  product,
-}: ProductSchemaProps) {
-  const url = absoluteUrl(getProductPath(product));
-
-  const schema = {
+export default function ProductSchema({ product }: { product: CatalogProduct }) {
+  // This is a quote-based catalogue. No invented price, rating, review or stock quantity.
+  const data = {
     "@context": "https://schema.org",
-
     "@type": "Product",
-
-    "@id": `${url}#product`,
-
+    "@id": absoluteUrl(getProductPath(product)) + "#product",
+    url: absoluteUrl(getProductPath(product)),
     name: getProductTitle(product),
-
     description: product.description,
-
-    url,
-
-    image: [
-      absoluteUrl(product.image),
-    ],
-
-    category: product.category,
-
+    image: [absoluteUrl(product.image)],
     brand: {
       "@type": "Brand",
       name: getBrandName(product.brand),
     },
-
-    mainEntityOfPage: {
-      "@type": "WebPage",
-      "@id": url,
-    },
+    category: categoryLabels[product.category],
   };
 
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{
-        __html: serializeJsonLd(schema),
-      }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(data) }}
     />
   );
 }

@@ -2,8 +2,8 @@
 import {
   productCatalog,
   productBrands,
-  brandCategories,
   getBrandName,
+  getCategoryGroup,
   categoryDescriptions,
   categoryLabels,
   getProductPath,
@@ -30,8 +30,6 @@ import "./products-page.css";
 
 type BrandFilter = "all" | ProductBrand;
 type CategoryFilter = "all" | ProductCategory;
-
-const PAGE_SIZE = 12;
 
 function ProductCard({ product }: { product: CatalogProduct }) {
   const [imageFailed, setImageFailed] = useState(false);
@@ -71,7 +69,7 @@ function ProductCard({ product }: { product: CatalogProduct }) {
         <div className="pt-catalog-card-content">
           <span className="pt-catalog-category">{categoryLabels[product.category]}</span>
 
-          <h2>{product.name}</h2>
+          <h2>{product.seoName ?? product.name}</h2>
 
           <div className="pt-catalog-inquiry">
             <span>Inquire on WhatsApp</span>
@@ -104,7 +102,6 @@ export default function ProductsPage({
 
   const router = useRouter();
   const [search, setSearch] = useState("");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
   const brandProducts = useMemo(() => {
     return productCatalog.filter(
@@ -113,36 +110,29 @@ export default function ProductsPage({
   }, [brand]);
 
   const categories = useMemo(() => {
-    if (brand !== "all") {
-      return brandCategories[brand];
-    }
-
-    return Array.from(new Set(productCatalog.map((p) => p.category)));
-  }, [brand]);
+    return Array.from(new Set(brandProducts.map(product => getCategoryGroup(product.category))));
+  }, [brandProducts]);
 
   const filteredProducts = useMemo(() => {
     const query = search.trim().toLowerCase();
 
     return brandProducts.filter((product) => {
       const matchesCategory =
-        category === "all" || product.category === category;
+        category === "all" || getCategoryGroup(product.category) === category;
 
       const brandName = getBrandName(product.brand);
 
       const searchableText =
-        `${product.name} ${brandName} ${product.category} ${categoryLabels[product.category]} ${product.description}`.toLowerCase();
+        `${getProductTitle(product)} ${product.name} ${brandName} ${product.category} ${categoryLabels[product.category]} ${product.description}`.toLowerCase();
 
       return matchesCategory && query.split(/\s+/).every((word) => searchableText.includes(word));
     });
   }, [brandProducts, category, search]);
 
-  const visibleProducts = filteredProducts.slice(0, visibleCount);
-
   function changeBrand(value: BrandFilter) {
     setBrand(value);
     setCategory("all");
     setSearch("");
-    setVisibleCount(PAGE_SIZE);
 
     router.replace(value === "all" ? "/products" : `/products?brand=${value}`, {
       scroll: false,
@@ -151,7 +141,6 @@ export default function ProductsPage({
 
   function changeCategory(value: CategoryFilter) {
     setCategory(value);
-    setVisibleCount(PAGE_SIZE);
   }
 
   function resetFilters() {
@@ -159,7 +148,6 @@ export default function ProductsPage({
   }
   function changeSearch(value: string) {
     setSearch(value);
-    setVisibleCount(PAGE_SIZE);
   }
 
   const activeBrandName =
@@ -170,7 +158,7 @@ export default function ProductsPage({
         : "All Products";
 
   return (
-    <main className="pt-catalog">
+    <main id="main-content" className="pt-catalog">
       {/* PAGE HERO */}
 
       <section className="pt-catalog-hero">
@@ -186,12 +174,12 @@ export default function ProductsPage({
           <span className="pt-catalog-eyebrow">OUR COLLECTIONS</span>
 
           <h1>
-            Wholesale Tissue Products.
-            <em> Premium Quality.</em>
+            Wholesale Tissue Supplier
+            <em> in Lahore, Pakistan.</em>
           </h1>
 
           <p>
-            Explore our primary brands, Rose Petal and TUX, for wholesale tissue supply across Pakistan. Other brands are available by inquiry.
+            Prime Traders is a wholesale tissue paper distributor supplying Rose Petal and TUX products to businesses across Pakistan.
           </p>
         </div>
       </section>
@@ -244,7 +232,7 @@ export default function ProductsPage({
 
               {categories.map((item) => {
                 const count = brandProducts.filter(
-                  (product) => product.category === item,
+                  (product) => getCategoryGroup(product.category) === item,
                 ).length;
 
                 return (
@@ -327,38 +315,19 @@ export default function ProductsPage({
           {filteredProducts.length > 0 ? (
             <>
               <div className="pt-catalog-grid" key={`${brand}-${category}`}>
-                {visibleProducts.map((product) => (
+                {filteredProducts.map((product) => (
                   <ProductCard key={product.id} product={product} />
                 ))}
               </div>
 
-              {/* LOAD MORE */}
 
-              {visibleCount < filteredProducts.length && (
-                <div className="pt-catalog-load-more">
-                  <span>
-                    Showing {visibleProducts.length} of{" "}
-                    {filteredProducts.length} products
-                  </span>
-
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setVisibleCount((previous) => previous + PAGE_SIZE)
-                    }
-                  >
-                    Load More Products
-                    <ArrowUpRight size={16} />
-                  </button>
-                </div>
-              )}
             </>
           ) : (
             <div className="pt-catalog-empty">
               <PackageOpen size={44} strokeWidth={1.2} />
 
               <h2>No products found.</h2>
-              <p>Try another search or category, or contact us for additional brands.</p>
+              <p>Try another search or category, or contact us for additional tissue products.</p>
 
               <button type="button" onClick={resetFilters}>
                 View All Products
@@ -368,11 +337,11 @@ export default function ProductsPage({
         </div>
       </section>
 
-      <section className="pt-catalog-extra" aria-labelledby="other-brands-heading">
+      <section className="pt-catalog-extra" aria-labelledby="wholesale-supply-heading">
         <div className="pt-catalog-container pt-catalog-extra-inner">
           <div>
-            <h2 id="other-brands-heading">Looking for another tissue brand?</h2>
-            <p>Ask about additional brands, bulk pricing and product availability.</p>
+            <h2 id="wholesale-supply-heading">Need bulk tissue paper supply?</h2>
+            <p>Prime Traders supplies facial tissues, kitchen rolls, toilet rolls, napkins and paper hand towels. Ask about wholesale pricing, additional brands and nationwide supply.</p>
           </div>
           <Link href="/contact">Request a Quote <ArrowUpRight size={16} /></Link>
         </div>
